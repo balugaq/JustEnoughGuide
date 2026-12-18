@@ -17,6 +17,7 @@
 
 package com.balugaq.jeg.utils;
 
+import com.balugaq.jeg.utils.platform.PlatformUtil;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import lombok.experimental.UtilityClass;
 import org.bukkit.Material;
@@ -43,6 +44,7 @@ import org.bukkit.inventory.meta.MusicInstrumentMeta;
 import org.bukkit.inventory.meta.OminousBottleMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.inventory.meta.Repairable;
+import org.bukkit.inventory.meta.ShieldMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.inventory.meta.SuspiciousStewMeta;
 import org.bukkit.inventory.meta.TropicalFishBucketMeta;
@@ -73,6 +75,8 @@ public class StackUtils {
         MinecraftVersion.current().isAtLeast(MinecraftVersion.V1_20_5);
     public static final boolean IS_1_21 =
         MinecraftVersion.current().isAtLeast(MinecraftVersion.V1_21);
+    public static final boolean IS_1_21_1 =
+        MinecraftVersion.current().isAtLeast(MinecraftVersion.V1_21_1);
 
     public static ItemStack getAsQuantity(@Nullable ItemStack itemStack, int amount) {
         if (itemStack == null) return ItemStackUtil.air();
@@ -583,15 +587,13 @@ public class StackUtils {
                             return true;
                         }
                     }
-                    /*
-                     * Bad 1.21, pom.xml couldn't use Paper 1.21+, otherwise the builds will boom.
-                     *
-                     // Shield
-                     if (metaOne instanceof org.bukkit.inventory.meta.ShieldMeta instanceOne && metaTwo instanceof
-                     * org.bukkit.inventory.meta.ShieldMeta instanceTwo) {
-                         return Objects.equals(instanceOne.getBaseColor(), instanceTwo.getBaseColor());
-                     }
-                     */
+                    // Backported from NetworksExpansion fix #477: ShieldMeta#getBaseColor is broken on Leaves 1.21.0
+                    if (!PlatformUtil.isLeaves() || IS_1_21_1) {
+                        // Shield
+                        if (metaOne instanceof ShieldMeta instanceOne && metaTwo instanceof ShieldMeta instanceTwo) {
+                            return Objects.equals(instanceOne.getBaseColor(), instanceTwo.getBaseColor());
+                        }
+                    }
                 }
             }
         }
