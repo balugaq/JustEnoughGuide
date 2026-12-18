@@ -47,7 +47,6 @@ import org.jspecify.annotations.NullMarked;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -73,7 +72,7 @@ public class SearchGroup extends BaseGroup<SearchGroup> {
         new Char2ObjectOpenHashMap<>(); // fast path for by item name
     public static final Char2ObjectOpenHashMap<Set<SlimefunItem>> DISPLAY_RECIPES_CACHE =
         new Char2ObjectOpenHashMap<>(); // fast path for by display item name
-    public static final Map<String, Set<String>> SPECIAL_CACHE = new HashMap<>();
+    public static final Map<String, Set<String>> SPECIAL_CACHE = new ConcurrentHashMap<>();
     /**
      * Pre-built cache of display item names per Slimefun item ID.
      * Populated once during {@link #load()} alongside CACHE2.
@@ -89,8 +88,8 @@ public class SearchGroup extends BaseGroup<SearchGroup> {
      * at search time.
      */
     public static final Map<String, List<String>> DISPLAY_ITEM_NAMES_CACHE = new ConcurrentHashMap<>(DEFAULT_MAP_SIZE);
-    public static final Map<SlimefunItem, Integer> ENABLED_ITEMS = new HashMap<>(DEFAULT_MAP_SIZE);
-    public static final Set<SlimefunItem> AVAILABLE_ITEMS = new HashSet<>(DEFAULT_MAP_SIZE);
+    public static final Map<SlimefunItem, Integer> ENABLED_ITEMS = new ConcurrentHashMap<>(DEFAULT_MAP_SIZE);
+    public static final Set<SlimefunItem> AVAILABLE_ITEMS = ConcurrentHashMap.newKeySet();
 
     public static final String DELIMITER = ",";
 
