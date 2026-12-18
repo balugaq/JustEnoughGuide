@@ -70,7 +70,7 @@ public class ShulkerBoxPlayerInventoryItemSeeker implements RecipeCompletableLis
             } else {
                 innerItem.setAmount((int) (innerItemAmount - amount));
                 got += amount;
-                shulker.setItem(idx, item);
+                shulker.setItem(idx, innerItem);
                 amount = 0;
             }
 
