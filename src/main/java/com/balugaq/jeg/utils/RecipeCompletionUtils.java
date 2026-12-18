@@ -423,6 +423,7 @@ public class RecipeCompletionUtils {
                     for (var itemGetter : RecipeCompletableRegistry.getPlayerInventoryItemGetters()) {
                         long gt = itemGetter.getItemStack(session, target, existingStack, need);
                         need -= gt;
+                        gotten += gt;
                         if (need <= 0) return gotten;
                     }
                 }
