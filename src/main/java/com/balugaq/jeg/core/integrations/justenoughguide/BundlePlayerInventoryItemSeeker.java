@@ -55,7 +55,7 @@ public class BundlePlayerInventoryItemSeeker implements RecipeCompletableListene
         }
 
         var items = new ArrayList<>(origin);
-        int got = 0;
+        long got = 0;
         for (int idx = 0; idx < items.size(); idx++) {
             ItemStack innerItem = items.get(idx);
             if (innerItem == null || innerItem.getType() == Material.AIR || !StackUtils.itemsMatch(innerItem, target)) {
@@ -70,6 +70,7 @@ public class BundlePlayerInventoryItemSeeker implements RecipeCompletableListene
                 items.set(idx, null);
             } else {
                 innerItem.setAmount((int) (existing - amount));
+                got += amount;
                 amount = 0;
             }
 
