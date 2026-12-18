@@ -122,7 +122,9 @@
 
 ### 3.13 日志 / 异常
 
-- **当捕获异常需要记录时**：`Debug.trace(e)` / `Debug.trace(e, "doing 描述")` / `Debug.traceExactly(...)`，**禁止** catch 后吞异常、也禁止裸 `e.printStackTrace()`。
+- **当捕获异常需要记录时**：`Debug.trace(e)` / `Debug.trace(e, "doing 描述")` / `Debug.traceExactly(...)`，**禁止**裸 `e.printStackTrace()`。
+- **catch 后静默忽略是可容忍的**：异常属于可预期且对流程无影响的场景（软依赖类缺失、可选特性探测、纯兜底解析等）时，允许 `catch (Exception ignored) {}`，无需强制记日志。
+- **但涉及物品/数据变更、状态写入、外部 IO 的 catch 不得静默吞掉**：这类异常必须用 `Debug` 记录，否则物品丢失/刷物类问题无法追溯。
 - **当需要调试输出时**：`Debug.debug(...)`（受 `config.yml` 的 `debug` 开关控制），**禁止** `System.out.println()`。
 - **当需要** `getLogger()`：info/warning/severe 常规日志；玩家弹消息用 `Debug.sendMessage(...)`（如需开关控制再包 Debug.debug）。
 
@@ -280,7 +282,7 @@ Contract：`GuideUtil.shutdown()` 在卸载时清理缓存；不手动清缓存�
 | `dumpToFile(e, code)`                     | 把异常详情/环境写盘                                   |
 | `sendMessage(player, msg)`                | 给玩家发 `[插件名]消息`（原文，不走翻译）                      |
 
-Contract：只读入参、仅副作用；catch 块必须用它记异常。
+Contract：只读入参、仅副作用；需要记录的 catch 块用它记异常，可预期且无副作用的失败允许静默忽略。
 
 ### 8.8 点击处理 / 按键绑定（`utils/clickhandler`）
 
