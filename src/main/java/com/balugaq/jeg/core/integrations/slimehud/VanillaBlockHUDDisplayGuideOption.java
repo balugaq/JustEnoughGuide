@@ -70,9 +70,9 @@ public class VanillaBlockHUDDisplayGuideOption implements PrioritySlimefunGuideO
 
     @Override
     public Optional<ItemStack> getDisplayItem(Player p, ItemStack guide) {
-        boolean enabled = getSelectedOption(p, guide).orElse(false);
+        boolean enabled = isEnabled(p);
         ItemStack item = Converter.getItem(
-            isEnabled(p) ? Material.GRASS_BLOCK : Material.DIRT,
+            enabled ? Material.GRASS_BLOCK : Material.DIRT,
             Lang.t("hud.vanilla-block.name", enabled ? Lang.t("common.state-on") : Lang.t("common.state-off")),
             Lang.lines("hud.vanilla-block.lore", enabled ? Lang.t("common.disable") : Lang.t("common.enable"))
                 .toArray(String[]::new)
@@ -93,9 +93,7 @@ public class VanillaBlockHUDDisplayGuideOption implements PrioritySlimefunGuideO
 
     @Override
     public Optional<Boolean> getSelectedOption(Player p, ItemStack guide) {
-        NamespacedKey key = getKey();
-        boolean value = PersistentDataAPI.hasByte(p, key) && PersistentDataAPI.getByte(p, key) == (byte) 1;
-        return Optional.of(value);
+        return Optional.of(getSelectedOption(p));
     }
 
     @Override
