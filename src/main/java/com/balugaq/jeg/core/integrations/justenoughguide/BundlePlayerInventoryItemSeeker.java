@@ -102,9 +102,8 @@ public class BundlePlayerInventoryItemSeeker implements RecipeCompletableListene
             return 0;
         }
 
-        var items = new ArrayList<>(origin);
         long got = 0;
-        for (ItemStack innerItem : items) {
+        for (ItemStack innerItem : origin) {
             if (innerItem == null || innerItem.getType() == Material.AIR || !StackUtils.itemsMatch(innerItem, target)) {
                 continue;
             }
@@ -112,8 +111,6 @@ public class BundlePlayerInventoryItemSeeker implements RecipeCompletableListene
             int existing = innerItem.getAmount();
             got += existing;
         }
-        bundle.setItems(RecipeCompletionUtils.trimItems(items));
-        item.setItemMeta(meta);
         return got;
     }
 
