@@ -34,6 +34,7 @@ commands:
     - "&a/jeg viewitem <Slimefun 物品> - 查看 Slimefun 物品"
     - "&a/jeg search [物品名称] - 搜索手中物品或你输入的内容"
     - "&a/jeg timings - 查看 Slimefun 机器性能"
+    - "&a/jeg serverinfo - 查看服务器信息"
     - "&a/jeg sf timings - 执行 Slimefun 原版 /sf timings"
     - "&a/jeg sf banitem <id> - 执行 Slimefun 原版 /sf banitem"
     - "&a/jeg sf unbanitem <id> - 执行 Slimefun 原版 /sf unbanitem"
@@ -42,6 +43,22 @@ commands:
     collecting: "&e[JustEnoughGuide] 正在采集性能数据{0}..."
     unavailable: "&c性能监视器不可用，请稍后再试"
     verbose-suffix: "（详细模式）"
+  serverinfo:
+    # 各行 {0} 均为对应动态值，占位符不能删
+    title: "[JEG ServerInfo]"
+    # {0}: 生成时间
+    generated-at: "生成时间: {0}"
+    # {0}: 服务器版本, {1}: API 版本
+    server: "服务器信息: Paper {0} (API: {1})"
+    # {0}: Java 版本
+    java: "Java 版本: {0}"
+    # {0}: 玩家人数
+    players: "玩家人数: {0}"
+    # {0}: TPS 值
+    tps: "TPS: {0}"
+    plugins-header: "插件:"
+    # {0}: 序号, {1}: 插件名, {2}: 插件版本
+    plugin-entry: "{0}. {1} - {2}"
   # {0}: 物品 ID
   cannot-view-item: "&c无法查看 ID 为 {0} 的物品"
   put-item-on-hand: "&c请将物品放在手上"

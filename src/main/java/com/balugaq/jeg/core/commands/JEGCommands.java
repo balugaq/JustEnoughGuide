@@ -36,6 +36,7 @@ import com.balugaq.jeg.core.profiler.JEGProfilerManager;
 import com.balugaq.jeg.implementation.JustEnoughGuide;
 import com.balugaq.jeg.implementation.items.GroupTierEditorGuide;
 import com.balugaq.jeg.utils.Debug;
+import com.balugaq.jeg.utils.ClipboardUtil;
 import com.balugaq.jeg.utils.GuideUtil;
 import com.balugaq.jeg.utils.clickhandler.OnClick;
 import com.balugaq.jeg.utils.compatibility.Converter;
@@ -47,6 +48,7 @@ import io.github.thebusybiscuit.slimefun4.libraries.dough.common.ChatColors;
 import io.github.thebusybiscuit.slimefun4.utils.ChestMenuUtils;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
 import net.guizhanss.minecraft.guizhanlib.gugu.minecraft.helpers.inventory.ItemStackHelper;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -54,6 +56,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.NullMarked;
@@ -63,6 +66,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import static com.balugaq.jeg.core.lang.Lang.sendMessage;
 
@@ -247,6 +254,43 @@ public class JEGCommands extends BaseCommand {
 
         sendMessage(sender, "commands.timings.collecting", verbose ? Lang.t("commands.timings.verbose-suffix") : "");
         profiler.requestReport(sender, verbose);
+    }
+
+    @Subcommand("serverinfo")
+    @CommandPermission("jeg.serverinfo")
+    @Description("Show server info as copyable text")
+    public void onServerInfo(CommandSender sender) {
+        List<String> lines = buildServerInfoLines();
+        if (sender instanceof Player player) {
+            for (String line : lines) {
+                player.sendMessage(ClipboardUtil.makeComponentPaper(Component.text(line), line));
+            }
+        } else {
+            for (String line : lines) {
+                sender.sendMessage(line);
+            }
+        }
+    }
+
+    private static List<String> buildServerInfoLines() {
+        List<String> lines = new ArrayList<>();
+        lines.add(Lang.t("commands.serverinfo.title"));
+        lines.add(Lang.t("commands.serverinfo.generated-at",
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(LocalDateTime.now())));
+        lines.add(Lang.t("commands.serverinfo.server", Bukkit.getVersion(), Bukkit.getBukkitVersion()));
+        lines.add(Lang.t("commands.serverinfo.java", System.getProperty("java.version")));
+        lines.add(Lang.t("commands.serverinfo.players", Bukkit.getOnlinePlayers().size()));
+        double[] tps = Bukkit.getTPS();
+        lines.add(Lang.t("commands.serverinfo.tps", IntStream.of(0, 1, 2)
+            .mapToObj(i -> String.format(Locale.ROOT, "%.2f", tps[i]))
+            .collect(Collectors.joining(", "))));
+        lines.add(Lang.t("commands.serverinfo.plugins-header"));
+        int index = 1;
+        for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
+            lines.add(Lang.t("commands.serverinfo.plugin-entry",
+                index++, plugin.getName(), plugin.getDescription().getVersion()));
+        }
+        return lines;
     }
 
     // ---- /sf 系列被接管命令的原版逃生通道：参数原样透传给 Slimefun ----
