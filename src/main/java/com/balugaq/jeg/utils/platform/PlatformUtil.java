@@ -20,6 +20,7 @@ package com.balugaq.jeg.utils.platform;
 import io.github.thebusybiscuit.slimefun4.libraries.paperlib.PaperLib;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
+import org.bukkit.Bukkit;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -54,7 +55,9 @@ public class PlatformUtil {
         purpur = classExist("org.purpurmc.purpur.util.permissions.PurpurPermissions"); // > pufferfish
         folia = classExist("io.papermc.paper.threadedregions.RegionizedServer"); // > paper
         leaf = classExist("org.leavesmc.leaves.entity.photographer.PhotographerManager"); // > paper
-        leaves = classExist("org.leavesmc.leaves.config.LeavesConfigValue"); // > paper
+        // Leaves 1.21 移除了 LeavesConfigValue，需回退到版本号字符串判定
+        leaves = classExist("org.leavesmc.leaves.config.LeavesConfigValue")
+            || Bukkit.getVersionMessage().contains("Leaves"); // > paper
     }
 
     public static boolean classExist(String className) {
