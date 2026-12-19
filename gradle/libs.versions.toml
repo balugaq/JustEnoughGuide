@@ -15,6 +15,7 @@ bstatsBukkit = "3.2.1"
 morePersistentDataTypes = "2.4.0"
 foliaLib = "0.5.2"
 libbyBukkit = "1.3.2"
+uniItemAll = "2.7.2"
 
 # 第三方插件/库版本
 placeholderapi = "2.12.3"
@@ -58,6 +59,7 @@ bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstatsBukk
 more-persistent-data-types = { module = "com.jeff-media:MorePersistentDataTypes", version.ref = "morePersistentDataTypes" }
 folia-lib = { module = "com.tcoded:FoliaLib", version.ref = "foliaLib" }
 libby-bukkit = { module = "net.byteflux:libby-bukkit", version.ref = "libbyBukkit" }
+uni-item-all = { module = "io.github.projectunified:uni-item-all", version.ref = "uniItemAll" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrainsAnnotations" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 # Houbb系列

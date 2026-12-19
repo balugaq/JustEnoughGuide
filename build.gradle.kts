@@ -26,7 +26,7 @@ plugins {
 }
 
 group = "io.github.balugaq"
-version = "2.3.0"
+version = "2.3.1"
 
 repositories {
     mavenCentral()
@@ -61,6 +61,10 @@ dependencies {
     implementation(libs.anvilgui)
     implementation(libs.folia.lib)
     implementation(libs.libby.bukkit)
+    // UniItem：readItem 的 uniitem 材料类型用；排除 slimefun 模块避免与 compileOnly 的 Slimefun4 冲突
+    implementation(libs.uni.item.all) {
+        exclude(group = "io.github.projectunified", module = "uni-item-slimefun")
+    }
     implementation(libs.jetbrains.annotations)
     implementation(libs.jspecify)
     // hover 绘表：flip-tables 已源码级 vendor 到 com.balugaq.jeg.libraries.fliptables，无需外部依赖
@@ -142,6 +146,7 @@ tasks {
         relocate("net.Zrips.CMILib", "com.balugaq.jeg.libraries.cmilib")
         relocate("com.tcoded.folialib", "com.balugaq.jeg.libraries.folialib")
         relocate("net.byteflux.libby", "com.balugaq.jeg.libraries.libby")
+        relocate("io.github.projectunified.uniitem", "com.balugaq.jeg.libraries.uniitem")
         relocate("com.jeff_media", "com.balugaq.jeg.libraries.jeff_media")
         relocate("org.bstats", "com.balugaq.jeg.libraries.bstats")
         relocate("net.wesjd.anvilgui", "com.balugaq.jeg.libraries.anvilgui")

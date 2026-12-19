@@ -19,6 +19,8 @@ package com.balugaq.jeg.utils;
 
 import com.balugaq.jeg.implementation.JustEnoughGuide;
 import com.balugaq.jeg.utils.compatibility.Converter;
+import io.github.projectunified.uniitem.all.AllItemProvider;
+import io.github.projectunified.uniitem.api.ItemKey;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.common.ChatColors;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.skins.PlayerHead;
@@ -27,6 +29,8 @@ import io.github.thebusybiscuit.slimefun4.utils.compatibility.VersionedEnchantme
 import lombok.experimental.UtilityClass;
 import net.Zrips.CMILib.Colors.CMIChatColor;
 import net.guizhanss.slimefuntranslation.api.SlimefunTranslationAPI;
+import org.bukkit.Color;
+import org.bukkit.FireworkEffect;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
@@ -34,7 +38,10 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.FireworkEffectMeta;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
+import org.bukkit.inventory.meta.PotionMeta;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 import org.jetbrains.annotations.Unmodifiable;
@@ -232,6 +239,22 @@ public final class ItemStackUtil {
                     itemStack = Converter.getItem(Material.STONE, name, lore);
                 }
             }
+            case "uniitem" -> {
+                AllItemProvider provider = new AllItemProvider();
+                String[] split = material.split("::");
+                if (split.length != 2) {
+                    Debug.severe("Icon definition " + c + " has an invalid uniitem field " + material + ", converted to stone");
+                    itemStack = Converter.getItem(Material.STONE, name, lore);
+                } else {
+                    ItemStack item = provider.item(new ItemKey(split[0], split[1]));
+                    if (item == null) {
+                        Debug.severe("Icon definition " + c + " cannot read uniitem material " + material + ", converted to stone");
+                        itemStack = Converter.getItem(Material.STONE, name, lore);
+                    } else {
+                        itemStack = Converter.getItem(item, name, lore);
+                    }
+                }
+            }
             // mc
             default -> {
                 Optional<Material> materialOptional = Optional.ofNullable(Material.matchMaterial(material));
@@ -265,6 +288,34 @@ public final class ItemStackUtil {
                 }
 
                 itemStack = Converter.getItem(mat, name, lore);
+
+                if (section.contains("color")) {
+                    String color = section.getString("color", "");
+                    String[] parts = color.split(",");
+                    if (parts.length != 3) {
+                        Debug.warn("Icon definition " + c + " has an invalid color field " + color + ", ignored");
+                    } else {
+                        try {
+                            Color bkcolor = Color.fromRGB(
+                                Integer.parseInt(parts[0].trim()),
+                                Integer.parseInt(parts[1].trim()),
+                                Integer.parseInt(parts[2].trim()));
+                            itemStack.editMeta(meta -> {
+                                if (meta instanceof LeatherArmorMeta lam) {
+                                    lam.setColor(bkcolor);
+                                } else if (meta instanceof PotionMeta pm) {
+                                    pm.setColor(bkcolor);
+                                    pm.addItemFlags(JEGVersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                                } else if (meta instanceof FireworkEffectMeta fem) {
+                                    fem.setEffect(FireworkEffect.builder().withColor(bkcolor).build());
+                                    fem.addItemFlags(JEGVersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                                }
+                            });
+                        } catch (NumberFormatException e) {
+                            Debug.warn("Icon definition " + c + " has an invalid color field " + color + ", ignored");
+                        }
+                    }
+                }
             }
         }
 
