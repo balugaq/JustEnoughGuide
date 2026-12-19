@@ -27,6 +27,7 @@ import com.balugaq.jeg.api.objects.events.RecipeCompleteEvents;
 import com.balugaq.jeg.api.patches.JEGGuideHistory;
 import com.balugaq.jeg.api.recipe_complete.CompletionBehaviour;
 import com.balugaq.jeg.api.recipe_complete.RecipeCompleteSession;
+import com.balugaq.jeg.api.recipe_complete.RecipeCompleteRateLimiter;
 import com.balugaq.jeg.api.recipe_complete.source.RecipeCompleteProvider;
 import com.balugaq.jeg.core.integrations.ItemPatchListener;
 import com.balugaq.jeg.core.integrations.justenoughguide.ShulkerBoxPlayerInventoryItemSeeker;
@@ -61,6 +62,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -491,6 +493,11 @@ public class RecipeCompletableListener implements ItemPatchListener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         tryRemoveRecipeCompleteBookLastRecipeCompleteLore(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        RecipeCompleteRateLimiter.cleanup(event.getPlayer().getUniqueId());
     }
 
     @SuppressWarnings("deprecation")

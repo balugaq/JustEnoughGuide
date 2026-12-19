@@ -94,6 +94,9 @@ public class ConfigManager extends AbstractManager {
     private final boolean CLICK_PRINT_WARNING;
     private final int CONFIG_VERSION;
     private final int MAX_RECIPE_COMPLETION_TIMES;
+    private final boolean RECIPE_COMPLETE_RATE_LIMIT;
+    private final long RECIPE_COMPLETE_RATE_LIMIT_INTERVAL_MS;
+    private final int RECIPE_COMPLETE_RATE_LIMIT_MAX_PER_MINUTE;
     private final String LANGUAGE;
 
     public ConfigManager(JavaPlugin plugin) {
@@ -342,6 +345,9 @@ public class ConfigManager extends AbstractManager {
         this.CLICK_PRINT_WARNING = cfg.getBoolean("click-print-warning", true);
         this.CONFIG_VERSION = cfg.getInt("data.config-version", 0);
         this.MAX_RECIPE_COMPLETION_TIMES = cfg.getInt("max-recipe-completion-times", 3456);
+        this.RECIPE_COMPLETE_RATE_LIMIT = cfg.getBoolean("recipe-complete-rate-limit.enabled", true);
+        this.RECIPE_COMPLETE_RATE_LIMIT_INTERVAL_MS = cfg.getLong("recipe-complete-rate-limit.interval-ms", 500);
+        this.RECIPE_COMPLETE_RATE_LIMIT_MAX_PER_MINUTE = cfg.getInt("recipe-complete-rate-limit.max-per-minute", 30);
 
         configUpdate();
     }
@@ -631,5 +637,17 @@ public class ConfigManager extends AbstractManager {
 
     public int getMaxRecipeCompletionTimes() {
         return MAX_RECIPE_COMPLETION_TIMES;
+    }
+
+    public boolean isRecipeCompleteRateLimit() {
+        return RECIPE_COMPLETE_RATE_LIMIT;
+    }
+
+    public long getRecipeCompleteRateLimitIntervalMs() {
+        return RECIPE_COMPLETE_RATE_LIMIT_INTERVAL_MS;
+    }
+
+    public int getRecipeCompleteRateLimitMaxPerMinute() {
+        return RECIPE_COMPLETE_RATE_LIMIT_MAX_PER_MINUTE;
     }
 }

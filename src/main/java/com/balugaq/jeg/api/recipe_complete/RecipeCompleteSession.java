@@ -89,6 +89,10 @@ public class RecipeCompleteSession {
     public static RecipeCompleteSession create(BlockMenu menu, Player player, ClickAction clickAction, @Range(from = 0, to = 53) int[] ingredientSlots, boolean unordered, int recipeDepth) {
         player = GuideUtil.updatePlayer(player);
         if (player == null) return null;
+        if (!RecipeCompleteRateLimiter.tryAcquire(player)) {
+            player.sendMessage(Lang.t("recipe-complete.rate-limited"));
+            return null;
+        }
         var session = new RecipeCompleteSession();
         session.player = player;
         session.block = menu.getBlock();
@@ -119,6 +123,10 @@ public class RecipeCompleteSession {
     public static RecipeCompleteSession create(Block block, Inventory inventory, Player player, ClickAction clickAction, @Range(from = 0, to = 53) int[] ingredientSlots, boolean unordered, int recipeDepth) {
         player = GuideUtil.updatePlayer(player);
         if (player == null) return null;
+        if (!RecipeCompleteRateLimiter.tryAcquire(player)) {
+            player.sendMessage(Lang.t("recipe-complete.rate-limited"));
+            return null;
+        }
         var session = new RecipeCompleteSession();
         session.player = player;
         session.block = block;

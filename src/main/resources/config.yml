@@ -155,6 +155,15 @@ recipe-complete: true
 # 觉得单次补全太少就调大，想限制玩家行为就调小。
 max-recipe-completion-times: 3456
 
+# 配方补全频率限制（防止玩家疯狂点击补全导致卡服）。
+# enabled: 是否开启限流。
+# interval-ms: 两次开启配方补全的最小间隔（毫秒）。0 表示不限制间隔。
+# max-per-minute: 每分钟最多开启配方补全的次数。0 表示不限制次数。
+recipe-complete-rate-limit:
+  enabled: true
+  interval-ms: 500
+  max-per-minute: 30
+
 # 指南各界面布局：每一行 9 个字符对应一排箱子格，字符含义见各布局上方注释。
 # 想挪动某个按钮/内容的位置，直接调整字符在字符串中的位置即可（保持 9 列不变）。
 custom-format:
