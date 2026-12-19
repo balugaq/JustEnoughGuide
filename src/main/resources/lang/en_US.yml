@@ -1,0 +1,1280 @@
+# ============================================================================
+#  JustEnoughGuide Language File (en_US)
+# ============================================================================
+# Notes:
+#   - `language: en_US` in config.yml decides which language file to load
+#     (corresponds to <language>.yml in this directory).
+#   - On first startup the plugin copies the built-in language file to
+#     plugins/JustEnoughGuide/lang/ as-is; after that the on-disk file takes
+#     precedence, and the built-in one only serves as a fallback for missing
+#     keys. It is never overwritten.
+#   - Color codes use & (e.g. &a for green); placeholders use {0} {1} ...
+#     and are replaced in the order passed to sendMessage/t;
+#     missing arguments keep the placeholder as-is.
+#   - Single/double quotes can be written directly without escaping.
+#   - The icons node (used by Lang.getIcon):
+#       icons:
+#         example:
+#           material: BOOK   # optional, defaults to PAPER; must be a valid vanilla material name
+#           name: "&bExample Icon"
+#           lore: |-         # supports |- multi-line strings and - list style
+#             First line
+#             Second line
+#   - Naming conventions:
+#       * Keys with a *-prefix / *-suffix ending are used for Adventure component
+#         assembly (plain text, no color codes; colors are set via NamedTextColor
+#         in code). The same-named key without the suffix is the full-sentence
+#         version for the legacy channel (with color codes).
+# ============================================================================
+
+commands:
+  help:
+    - "&aJEG Commands:"
+    - "&a/jeg help - Show this help message"
+    - "&a/jeg reload - Reload the JEG plugin"
+    - "&a/jeg cache <section> <key>"
+    - "&a/jeg disable - Disable the JEG plugin"
+    - "&a/jeg gteg - Get the Item Group Tier Editor"
+    - "&a/jeg categories - View all item groups"
+    - "&a/jeg share - Share the item in your hand"
+    - "&a/jeg viewitem <Slimefun item> - View a Slimefun item"
+    - "&a/jeg search [item name] - Search the item in your hand or your input"
+    - "&a/jeg timings - View Slimefun machine performance"
+    - "&a/jeg serverinfo - View server information"
+    - "&a/jeg sf timings - Run Slimefun's original /sf timings"
+    - "&a/jeg sf banitem <id> - Run Slimefun's original /sf banitem"
+    - "&a/jeg sf unbanitem <id> - Run Slimefun's original /sf unbanitem"
+  timings:
+    # {0}: verbose mode suffix (verbose mode yields " (verbose)", otherwise empty)
+    collecting: "&e[JustEnoughGuide] Collecting performance data{0}..."
+    unavailable: "&cThe performance monitor is unavailable, please try again later"
+    verbose-suffix: " (verbose)"
+  serverinfo:
+    # {0} in each line is the corresponding dynamic value; placeholders must be kept
+    title: "[JEG ServerInfo]"
+    # {0}: generation time
+    generated-at: "Generated at: {0}"
+    # {0}: server version, {1}: API version
+    server: "Server: Paper {0} (API: {1})"
+    # {0}: Java version
+    java: "Java version: {0}"
+    # {0}: player count
+    players: "Online players: {0}"
+    # {0}: TPS values
+    tps: "TPS: {0}"
+    plugins-header: "Plugins:"
+    # {0}: index, {1}: plugin name, {2}: plugin version
+    plugin-entry: "{0}. {1} - {2}"
+  # {0}: item ID
+  cannot-view-item: "&cCannot view the item with ID {0}"
+  put-item-on-hand: "&cPlease put an item in your hand"
+  must-hold-item: "&cYou must hold an item in your hand"
+
+guide:
+  no-bookmark: "&cYou haven't bookmarked any items yet!"
+  # {0}: item group display name
+  group-selected: "&aSelected item group: &e{0}"
+  group-selected-for-swap: "&aSelected item group to swap: &e{0}"
+  group-bookmarked: "&aBookmarked item group: &e{0}"
+  # {0} {1}: item group display names before and after the swap
+  group-swapped: "&aSwapped item group order: &e{0} &7<-> &e{1}"
+  internal-error: "&4An internal error occurred on the server. Please contact an administrator."
+  settings-disabled-in-mode: "&cThe settings menu cannot be opened in the current mode!"
+  too-frequent: "&cYou are performing actions too frequently, please try again later!"
+  cooldown: "&cThis feature is on cooldown..."
+  # {0}: key name
+  key-not-found: "&cKey not found: {0}"
+  added-to-bookmark: "&aAdded to your bookmarks!"
+  removed-from-bookmark: "&eRemoved from your bookmarks!"
+  no-permission-guide: "&cYou do not have permission to open the Slimefun guide"
+  jeg-module-disabled: "&cThe JEG module is disabled. You cannot open the JEG usage guide."
+  rts-unavailable: "&cReal-time search is unavailable on this version, please contact the server owner for help."
+  # {0}: current server version, {1}: highest version supported by the library
+  rts-unavailable-version: "&cReal-time search cannot be used on the current server version {0}; the support library supports up to {1}"
+  rts-check-failed: "&cUnable to check real-time search, related features have been disabled"
+  rts-incompatible: "&cIncompatible version! Real-time search is unavailable"
+  rts-search-title: "Type your search below"
+  share:
+    # {0}: player name, {1}: item name
+    message: "&a{0} &eshared &7[{1}&r&7]&e <click to search>"
+    click-to-search: "&eClick to search"
+
+recipe-complete:
+  plugin-disabled: "&cThe JustEnoughGuide addon has been disabled; recipe completion is unavailable"
+  # {0}: cancel reason
+  cancelled: "&c[Recipe Completion] This recipe completion was cancelled, reason: {0}"
+  cancelled-reason-unknown: "Unknown"
+  no-space: "&c[Recipe Completion] Not enough space to place ingredients!"
+  # {0}: placeable amount, {1}: target amount, {2}: percentage
+  insufficient-space: "&e[Recipe Completion] Not enough space for ingredients! At most {0} / {1} portions can be placed! ({2}%)"
+  # {0}: item and amount description
+  cannot-place: "&c[Recipe Completion] Cannot place item: {0}"
+  # {0}: item name (clickable; replaced by a sentinel at runtime and split into embedded components)
+  trying: "===Trying to complete ingredients for {0}==="
+  # {0}: recipe depth
+  hover-recipe-depth: "Recipe depth: {0}"
+  # {0}: item name (clickable; replaced by a sentinel at runtime and split into embedded components), {1}: amount description
+  missing: "[Recipe Completion] Missing {0} x{1}"
+  # {0}: item name
+  last-item: "&6Last completed item: {0}"
+  # {0}: amount description
+  click-left: "&aLeft-click&e an item to complete {0}"
+  # {0}: amount description
+  click-right: "&aRight-click&e an item to complete {0}"
+  in-progress: "&aYou are completing a recipe. If you entered by accident, click here"
+  # {0}: total amount, {1}: stack count
+  amount-stacks: "{0} ({1} stacks)"
+  # {0}: total amount, {1}: stack count, {2}: remainder count
+  amount-with-stacks: "{0} ({1} stacks + {2})"
+  open-recipe-hover: "Click to open the item recipe"
+  rate-limited: "&c[Recipe Completion] You are doing that too often, please try again later"
+
+# Feedback for the replacement card commands like /sf banitem/unbanitem
+rc:
+  # {0}: command name
+  taken-over: "&e[JustEnoughGuide] JustEnoughGuide has taken over the {0} command. If you find a bug, please report it at https://github.com/balugaq/JustEnoughGuide"
+  companion-unbanned: "&a[JustEnoughGuide] Unbanned recipe completion companion item {0}."
+  companion-unbanned-prefix: "[JustEnoughGuide] Unbanned recipe completion companion item "
+  # {0}: amount
+  companion-unbanned-all: "&a[JustEnoughGuide] Unbanned {0} recipe completion companion items."
+  companion-already-unbanned-all: "&c[JustEnoughGuide] All {0} recipe completion companion items are already unbanned."
+  item-already-unbanned: "&c[JustEnoughGuide] Item {0} is already unbanned."
+  item-already-unbanned-prefix: "[JustEnoughGuide] Item "
+  item-already-unbanned-suffix: " is already unbanned."
+  item-unbanned: "&a[JustEnoughGuide] Unbanned item {0}."
+  item-unbanned-prefix: "[JustEnoughGuide] Unbanned item "
+  companion-banned: "&a[JustEnoughGuide] Banned recipe completion companion item {0}."
+  companion-banned-prefix: "[JustEnoughGuide] Banned recipe completion companion item "
+  companion-banned-all: "&a[JustEnoughGuide] Banned {0} recipe completion companion items."
+  companion-already-banned-all: "&c[JustEnoughGuide] All {0} recipe completion companion items are already banned."
+  item-already-banned: "&c[JustEnoughGuide] Item {0} is already banned."
+  item-already-banned-prefix: "[JustEnoughGuide] Item "
+  item-already-banned-suffix: " is already banned."
+  item-banned: "&a[JustEnoughGuide] Banned item {0}."
+  item-banned-prefix: "[JustEnoughGuide] Banned item "
+
+# Text for static model icons / registered items. In lore, a whole line shaped like {models.xxx}
+# is replaced with the translation of the referenced key (for reusing common hint lines).
+models:
+  book-mechanism-1: "&aLeft-click&e to open the recipe book"
+  book-mechanism-2: "&aRight-click&e to complete again"
+  book-mechanism-3: "&eAfter completing, &aShift + right-click&e the recipe book again to complete 64 times"
+  gui-mechanism-1: "&aLeft-click&e an item to complete 1 time"
+  gui-mechanism-2: "&aRight-click&e an item to complete 64 times"
+  rts-item:
+    name: "&bReal-time Search"
+  special-menu-item:
+    name: "&bLarge Recipes"
+    lore:
+      - ""
+      - "&aClick to open large recipes (if any)"
+  input-text-icon:
+    name: "&fSearch: &7type a search term above"
+    lore:
+      - "&fTips:"
+      - "&7 - &eThe left item is the back button"
+      - "&7 - &eThe middle item goes to the previous page"
+      - "&7 - &eThe right item goes to the next page"
+  jeg-guide-group:
+    name: "&bJEG Advanced Guide Book Manual"
+  hidden-items-group:
+    name: "&cHidden Items"
+  nexcavate-items-group:
+    name: "&bNexcavate Items"
+  vanilla-items-group:
+    name: "&7Vanilla Items"
+  recipe-completable-group:
+    name: "&bMachines Supporting Recipe Completion"
+  jeg-items-group:
+    name: "&bRecipe Completion Book"
+  replacement-cards-group:
+    name: "&bReplacement Cards - Companion Items"
+  banned-items-group:
+    name: "&cBanned Items"
+  multi-block-builder-items-group:
+    name: "&bMulti Block Builder Items"
+  recipe-complete-guide:
+    name: "&bRecipe Completion Book"
+    lore:
+      - ""
+      - "&fClick to complete recipes (see instructions for usage)"
+      - "{models.book-mechanism-1}"
+      - "{models.book-mechanism-2}"
+      - "{models.book-mechanism-3}"
+  usage-info:
+    name: "&aUsage"
+    lore:
+      - ""
+      - "&f1. &ePut the Recipe Completion Book in your inventory"
+      - "&f2. &eRight-click to open any machine menu that supports recipe completion (e.g. Fast Machines)"
+      - "&f3. &eThen left-click the Recipe Completion Book"
+      - "&f4. &eChoose the item you want to complete"
+  mechanism:
+    name: "&aMechanism"
+    lore:
+      - ""
+      - "&7Ingredients are first taken from the player's inventory to complete the recipe"
+      - "&7If connected to a network, it will try to fetch ingredients from the network (Networks Expansion only)"
+      - "&7If connected to an AE network, it will try to fetch ingredients from the AE network"
+      - "&7Connection explanation: "
+      - "&7The machine being completed counts as connected to the network/AE network if"
+      - "&7any block directly adjacent to it (in any of the 6 directions) is connected to the network/AE network (it does not occupy a network/AE network node)"
+      - ""
+      - "&9===Recipe Book Click Mechanism==="
+      - "{models.book-mechanism-1}"
+      - "{models.book-mechanism-2}"
+      - "{models.book-mechanism-3}"
+      - "&9===Completion Menu Click Mechanism==="
+      - "{models.gui-mechanism-1}"
+      - "{models.gui-mechanism-2}"
+      - "&eYou can change the completion counts for left/right clicks in the settings"
+  supported-addons-info:
+    name: "&aRecipe completion is adapted for some machines of the following addons"
+    lore:
+      - "&7To request support for more addons, open an issue on the JustEnoughGuide GitHub"
+      - ""
+      - "&7- &aMulti Block Structures"
+      - "&7- &aFast Machines"
+      - "&a- &aFinalTech 2.0-Preview"
+      - "&7- &aFinalTech 2.0"
+      - "&7- &aFinalTech 2.0 Changed"
+      - "&7- &aInfinityExpansion"
+      - "&7- &aInfinityExpansion 2"
+      - "&7- &aLogicTech"
+      - "&7- &aNetworks"
+      - "&7- &aNetworks Expansion"
+      - "&7- &aObsidian Expansion"
+      - "&7- &aSlimeAE"
+      - "&7- &aFluffyMachines"
+      - "&7- &aSlimeTinker"
+      - "&7- &aGalactifun"
+      - "&7- &aGastronomicon"
+      - "&7- &aRyken Slimefun Customizer"
+      - "&7- &aBedrockTechnology"
+      - "&7- &aAlchimiaVitae"
+      - "&7- &aClayTech"
+      - "&7- &aDankTech"
+      - "&7- &aSimpleUtils"
+      - "&7- &aCultivation"
+      - "&7- &aElementManipulation"
+      - "&7- &aInfinityCompress"
+      - "&7- &aMagic"
+      - "&7- &aTsingshanTechnology"
+      - "&7- &aWilderNether"
+  jeg-recipe-complete-button:
+    name: "&6Recipe Completion"
+    lore:
+      - "&7Click to open the recipe completion menu"
+      - "&9===Recipe Book Click Mechanism==="
+      - "{models.book-mechanism-1}"
+      - "{models.book-mechanism-2}"
+      - "{models.book-mechanism-3}"
+      - "&eYou can change the completion counts for left/right clicks in the settings"
+  item-mark-background:
+    name: "&a&lBookmark Items"
+    lore:
+      - ""
+      - "&7Left-click an item to add it to your bookmarks"
+  slimefun-recipe-edit:
+    name: "&a&lSlimeFunRecipe Editor"
+    lore:
+      - ""
+      - "&eClick to open the recipe editor"
+  custom-lag-block:
+    name: "&aCustom Delay Block"
+    lore:
+      - "&aPlace it, open its menu, and set the machine's slimefun tick duration"
+      - "&cOP only"
+
+# Runtime hints in the beginner guide book (JEG usage guide)
+guidebook:
+  no-slimefun: "&cCannot perform the operation. Please check whether Slimefun is installed correctly."
+  no-slimefun-instance: "&cCannot get the Slimefun instance; this feature is unavailable."
+  feature-disabled: "&cThe feature is not enabled; this feature is unavailable."
+  no-profile: "&cCannot get the player profile. Please check whether Slimefun is installed correctly."
+  no-example-item: "&cCannot get the example item. Please check whether Slimefun is installed correctly."
+  item-disabled: "&cThis item is banned and cannot be shown as an example"
+  need-beginner: "&cThis feature requires you to enable the beginner guide in the settings."
+
+  # Entries of the JEG usage guide book (name + lore list)
+  features:
+    header:
+      name: "&bJEG User Guide"
+      lore:
+        - "&bAuthor: 大香蕉 (balugaq)"
+        - "&bJEG improves the Slimefun guide and makes it more user-friendly."
+        - "&bRead the guide books below to quickly get started with JEG's features."
+    pinyin:
+      name: "&bFeature: Pinyin Search"
+      lore:
+        - "&bIntro: You can search the guide by pinyin to quickly find the item you want."
+        - "&bClick to try the feature."
+    search-page:
+      name: "&bFeature: Search Pagination"
+      lore:
+        - "&bIntro: You can paginate in search results to browse more results."
+        - "&bClick to try the feature."
+    bookmark:
+      name: "&bFeature: Bookmark Items"
+      lore:
+        - "&bIntro: You can open an item group; for supported addons,"
+        - "&b      you can click the \"book\" icon at the bottom of the item group menu to enter marking mode."
+        - "&a      Click the back button to exit marking mode."
+        - "&bClick to try the feature."
+    bookmark-view:
+      name: "&bFeature: View Bookmarked Items"
+      lore:
+        - "&bIntro: You can view the items you have bookmarked."
+        - "&b      You can click the \"nether star\" icon at the bottom of the item group menu to view bookmarked items."
+        - "&a      Click the back button to exit viewing mode."
+        - "&bClick to try the feature."
+    jump-group:
+      name: "&bFeature: Jump to Item Group"
+      lore:
+        - "&bIntro: When viewing an item's recipe, you can quickly jump to the item group of a required item."
+        - "&b      Shift + left-click a required item to quickly jump to its item group."
+        - "&bClick to try the feature."
+    quick-search:
+      name: "&bFeature: Quick Search"
+      lore:
+        - "&bIntro: When viewing an item's recipe, you can quickly search item, ingredient and recipe type names"
+        - "&b      Shift + right-click a required item to quickly search item, ingredient and recipe type names"
+        - "&bClick to try the feature."
+    portable-research:
+      name: "&bFeature: Portable Research"
+      lore:
+        - "&bIntro: When viewing an item's recipe, if there are locked items, you can click to unlock them quickly."
+        - "&bClick to try the feature."
+    smart-search:
+      name: "&bFeature: Smart Search"
+      lore:
+        - "&bIntro: When you search, related machines are searched automatically and added to the result list"
+        - "&c     Pinyin search is not supported."
+        - "&bClick to try the feature."
+    # {0}: filter prefix, {1}: example filter expression
+    filter-recipe-item:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<recipe_item_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose recipe item names contain \"battery\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-recipe-type:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<recipe_type_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose recipe type names contain \"workbench\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-display-item:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<display_item_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose recipe display item names contain \"copper dust\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-addon:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<addon_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose addon names contain \"Slimefun\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-item-name:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<item_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose names contain \"battery\""
+        - "&b      Pinyin search is supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-item-lore:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<item_lore> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose lore contains \"carrot\""
+        - "&b      Pinyin search is supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-material:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<material_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose material names contain \"iron\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    filter-full-name:
+      name: "&bFeature: Extended Search"
+      lore:
+        - "&bIntro: You can add {0}<item_name> at the start or end to narrow the search scope"
+        - "&b      Example: {1} additionally searches for items whose names are exactly \"Aluminum Ingot\""
+        - "&c      Pinyin search is not supported."
+        - "&c      Additional filters combine together"
+        - "&bClick to try the feature."
+    name-print:
+      name: "&bFeature: Name Print"
+      lore:
+        - "&bIntro: You can press Q on any item in the guide to share it with other players"
+        - "&bClick to try the feature"
+
+multiblock:
+  # {0}: multiblock name
+  build-success: "&aMulti block {0} built successfully!"
+  build-failed: "&cFailed to build multi block {0}!"
+
+# Search modes (Issue #125): players can switch in the guide settings;
+# the default is derived from the server-configured language.
+# CJK mode keeps per-character index matching (pinyin available for Chinese);
+# Latin mode matches whole strings (including spaces) by relevance; naive mode only does contains.
+search-mode:
+  # {0}: current mode (with color codes)
+  name: "&bSearch mode: {0}"
+  lore:
+    - ""
+    - "&7Choose how the search box matches:"
+    - "&7- CJK: per-character index matching on item names; pinyin available for Chinese"
+    - "&7- Latin: whole-string (including spaces) relevance matching, suitable for English and other Latin languages"
+    - "&7- Naive: only matches items whose names contain the search term"
+    - ""
+    # {0}: target mode
+    - "&7⇨ &eClick to switch to {0}"
+  mode-cjk: "&aCJK Search"
+  mode-latin: "&bLatin Search"
+  mode-naive: "&eNaive Search"
+
+hud:
+  input-reach: "&aPlease enter the SlimeHUD display distance"
+  # {0}: maximum
+  input-range-invalid: "Please enter a positive integer between 1 and {0}"
+  reach:
+    name: "&aSlimeHUD Display Distance"
+    lore:
+      - ""
+      # {0}: current value, {1}: maximum
+      - "&7Current distance: {0} (allowed range: 1~{1})"
+      - "&7⇨ &eClick to set the distance"
+  machine-info-location:
+    # {0}: location display (with color codes)
+    name: "&bHUD machine info location: {0}"
+    lore:
+      - ""
+      - "&7You can now choose yourself whether"
+      - "&7when showing machine info via SlimeHUD,"
+      - "&7machine info is shown in the BossBar or the action bar"
+      - ""
+      # {0}: target location (plain text)
+      - "&7⇨ &eClick to switch to showing machine info via {0}"
+    loc-bossbar: "&aBossBar"
+    loc-actionbar: "&bAction Bar"
+    loc-default: "&eDefault"
+    target-bossbar: "action bar"
+    target-actionbar: "default"
+    target-default: "BossBar"
+  vanilla-block:
+    name: "&bVanilla Block HUD Display: {0}"
+    lore:
+      - "&7You can now choose whether"
+      - "&7when showing block info via SlimeHUD,"
+      - "&7vanilla block info is allowed to be displayed"
+    click: "&7⇨ &eClick to {1} vanilla block HUD display"
+  # SlimeHUD block state descriptors
+  states:
+    closed: "closed"
+    ignited: "ignited"
+    lit: "lit"
+    waterlogged: "waterlogged"
+    snowy: "snowy"
+    moist: "moist"
+    activated: "activated"
+    night: "at night"
+    locked: "locked"
+    playing: "playing music"
+    extended: "extended"
+    short: "short"
+    can-summon: "can summon wardens"
+    screeching: "screeching"
+    unstable: "unstable"
+    triggered: "triggered"
+    ominous: "ominous"
+    has-eyes: " (has eyes)"
+
+# Addon value display / item patch lore (EMCTech / FinalTECH / LogiTech)
+integration:
+  emc-output: "&7EMC output: &6{0}"
+  finaltech-input: "&7FinalTech 2.0 input EMC: &6{0}"
+  finaltech-output: "&7FinalTech 2.0 output EMC: &6{0}"
+  finaltech-v1-input: "&7Legacy FinalTech input EMC: &6{0}"
+  finaltech-v1-output: "&7Legacy FinalTech output EMC: &6{0}"
+  logitech-stackable: "&aStackable via the LogicTech stack recipe machine"
+  logitech-generator: "&aStackable via the LogicTech quantum generator overclocker"
+  logitech-material-generator: "&aStackable via the LogicTech material generator"
+  finaltech-dust-open: "&aClick to open the shapeless/shapeless dust recipe completion menu"
+  finaltech-dust-title: "&aShapeless/Ordered Dust Recipe Completion"
+  logitech-open: "&aClick to open {0}"
+  logitech-false-title: "&aFALSE Recipe Completion"
+  logitech-true-title: "&aTRUE Recipe Completion"
+  finaltech-dust-cancel: "&cThere are items in the input slots"
+
+# Settings menu (Slimefun version / source / wiki / addon count icons)
+settings:
+  version:
+    localization-credit: "&fChinese localization By StarWishsama"
+    dont-screenshot: "&cPlease do not screenshot this version info to Discord/GitHub to report bugs"
+    feedback-localization: "&cInstead, report to the localization page first"
+  source:
+    lore:
+      - ""
+      # {0}: elapsed time, {1}: forks, {2}: stars
+      - "&7Last active: &a{0} ago"
+      - "&7Forks: &e{1}"
+      - "&7Stars: &e{2}"
+      - "&7&oSlimefun 4 is a community-driven project,"
+      - "&7&oits source code can be found on GitHub"
+      - "&7&oIf you want this project to keep going,"
+      - "&7&oyou might consider contributing to it"
+      - ""
+      - "&7⇨ &eClick to visit the localized GitHub repository"
+  wiki:
+    lore:
+      - ""
+      - "&7Do you need help with items or machines?"
+      - "&7Don't know what to do?"
+      - "&7Check out our community-maintained wiki"
+      - "&7and consider becoming an editor!"
+      - ""
+      - "&7⇨ &eClick to visit the unofficial Chinese Wiki"
+  addons:
+    lore:
+      - ""
+      - "&7Slimefun is a large project, but it is the addons"
+      - "&7that really make Slimefun shine"
+      - "&7Take a look at them; the addon you are looking for might be there!"
+      - ""
+      # {0}: installed addon count
+      - "&7Installed addons on this server: &b{0}"
+      - ""
+      - "&7⇨ &eClick to view available Slimefun4 addons"
+
+# Action categories and action names of the keybind system
+keybind:
+  # {0}: key name, {1}: action name
+  set: "&aSet {0} -> {1}"
+  category:
+    item-group: "Item Group"
+    recipe-type: "Recipe Type"
+    item: "Item"
+    bookmark: "Bookmark"
+    item-mark: "Mark Item"
+    search: "Search Results"
+    research: "Research"
+    common: "General"
+  common:
+    default: "Default"
+    none: "No Action"
+  item-group:
+    cheat-placeholder: "Cheat Mode - Get the item group placeholder"
+    cheat-copy-key: "Cheat Mode - Copy the item group key"
+    copy-key-hover: "&eClick to copy the item group key"
+    cheat-copy-class: "Cheat Mode - Copy the item group class"
+    copy-class-hover: "&eClick to copy the item group class"
+    bookmark-or-select: "Bookmark the item group / select it for swapping"
+    remove-mark: "Remove the marked item group"
+  recipe-type:
+    share: "Share the recipe type"
+    find-users: "Find items using this recipe type"
+    open-group: "Open the item group of this recipe type"
+    find-related: "Find related items/machines"
+    cheat-copy-id: "Cheat Mode - Copy the recipe type ID"
+    copy-id-hover: "&eClick to copy the recipe type ID"
+  item:
+    remove-mark: "Remove the marked item"
+    mark: "Mark Item"
+    bookmark-toggle: "Bookmark/unbookmark the item"
+    search-display-name: "Search items whose recipe display item names involve this item's name"
+    share: "Share the item"
+    search-usage: "Search the item's usage"
+    open-group-or-take: "Open the item's group / OP: take the item"
+    find-related: "Find related items"
+    cheat-clone: "Cheat Mode - Clone the item"
+    cheat-take: "Cheat Mode - Take the item"
+    cheat-copy-id: "Cheat Mode - Copy the Slimefun item ID"
+    copy-id-hover: "&eClick to copy the Slimefun item ID"
+  research:
+    research-item: "Research Item"
+
+# Custom delay block (CustomLagBlock)
+lag-block:
+  # {0}: current delay in ms
+  current: "&eCurrent delay: {0} ms"
+  clear: "&eClick to clear the delay"
+  # {0}: increment in ms
+  increase: "&aClick to add {0} ms of delay"
+  # {0}: decrement in ms
+  decrease: "&cClick to remove {0} ms of delay"
+
+# Miscellaneous
+misc:
+  unknown-recipe: "&4We don't know how to display this recipe :/"
+  unknown-addon: "Unknown addon"
+  click-copy: "Click to copy"
+  group-tier-book: "&aItem Group Tier Editor Book"
+  vanilla-items-title: "Vanilla Items"
+  keybind-select-parent: "&6Select the keybind set to edit"
+  keybind-select-sub: "&6Select the keybind subset to edit"
+  keybind-select-single: "&6Select the keybind to edit"
+  easter-egg-name: "&6&lEaster Egg"
+  easter-egg-lore: "&6&lLove from JustEnoughGuide"
+
+# MomoTech recipe completion menus
+momotech:
+  creative-open: "&aClick to open {0}"
+  creative-title: "&aRaw Substance Recipe Completion"
+  none-open: "&aClick to open {0}"
+  none-title: "&aNONE Recipe Completion"
+  quantity-open: "&aClick to open the Quantity plugin recipe completion menu"
+  quantity-title: "&aQuantity Plugin Recipe Completion"
+
+# GuideUtil menu buttons and titles
+guide-util:
+  bookmark-list-button: "&e&lBookmark List"
+  bookmark-item-button: "&e&lBookmarked Items"
+  cer-button: "&e&lCost-effectiveness Menu (for reference only)"
+  # {0}: key name, {1}: action name
+  keybind-action: "&7When pressing {0} ({1})"
+  back-left: "&fLeft-click: &7Go back to the previous page"
+  back-shift: "&fShift + Left-click: &7Back to the main menu"
+  rc-gui-title: "&eRecipe Completion Amount Settings"
+  rc-edit-left: "&aClick the buttons below to edit the left-click completion count"
+  rc-edit-right: "&aClick the buttons below to edit the right-click completion count"
+  # {0}: current amount description
+  rc-current: "&eCurrent amount: {0}"
+
+# Bookmark action hints shown on items/item groups in the guide
+on-display:
+  unbookmark-group: "&eRight-click to unbookmark this item group"
+  unbookmark-item: "&eRight-click to unbookmark this item"
+  bookmark-item: "&eLeft-click to bookmark this item"
+  bookmark-item-f: "&ePress F to bookmark this item"
+  unbookmark-item-f: "&a★ Bookmarked &7(press F to unbookmark)"
+  click-unlock: "&a> Click to unlock"
+  requires: "&7Requires &b"
+  # {0}: amount
+  cost-currency: "{0} in-game currency"
+  # {0}: level
+  cost-level: "{0} experience levels"
+
+# The /jeg categories item group menu
+categories:
+  menu-title: "&6Item Groups"
+  copy-hint: "&aClick to copy to chat"
+  # {0}: content to copy
+  copy-hover: "&dClick to copy: {0}"
+  copy-action: "&dClick to copy"
+  prev-page: "&aPrevious page"
+  next-page: "&aNext page"
+
+# CER cost-effectiveness menu
+cer:
+  menu-title: "&aCost-effectiveness Preview (for reference only)"
+  recipe:
+    # {0}: recipe index
+    name: "&aRecipe #{0}"
+    # {0}: machine crafting difficulty, {1}: duration (ticks), {2}: energy description
+    lore:
+      - "&aMachine crafting difficulty: {0}"
+      - "&aDuration: {1}"
+      - "&a{2}"
+  energy-none: "Energy: none"
+  # {0}: energy consumption
+  energy-consume: "Energy: {0}"
+  # {0}: energy production
+  energy-produce: "Energy: {0}"
+  input-arrow: "&aInput →"
+  input-arrow-rev: "&a← Input"
+  output-arrow: "&6Output →"
+  # {0}: cost-effectiveness
+  cer-line: "&aCost-effectiveness: {0}"
+
+# Common state words (for settings option toggles)
+common:
+  state-on: "&aEnabled"
+  state-off: "&4Disabled"
+  enable: "enable"
+  disable: "disable"
+
+option:
+  recipe-completion:
+    input-times: "Please enter the amount to complete at once"
+    # {0}: maximum
+    input-range: "Please enter a positive integer between 1 and {0}"
+    # {0}: amount description
+    set: "&aCompletion amount set to {0}"
+  # Item setting options (AbstractItemSettingsGuideOption)
+  item-settings:
+    not-set-name: "&cNo item set"
+    not-set-lore: "&cClick while holding an item to set it"
+    air-name: "&fAir"
+    set-lore: "&cItem set"
+  # Toggle options: {0} in name is the state (&aEnabled/&4Disabled); {0} in the last lore line is the action (disable/enable)
+  beginners-guide:
+    name: "&bBeginner Guide: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing an item,"
+      - "&7Shift+right-click searches for that item's name."
+      - ""
+      - "&7⇨ &eClick to {0} the beginner guide"
+  cer-patch:
+    name: "&bCost-effectiveness display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when searching an item's full name,"
+      - "&7the matching machines show"
+      - "&7the cost-effectiveness of crafting this item with them"
+      - ""
+      - "&7⇨ &eClick to {0} the cost-effectiveness display"
+  fireworks:
+    name: "&bFirework effect: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7a firework effect is shown"
+      - "&7when unlocking a new item."
+      - ""
+      - "&7⇨ &eClick to {0} the firework effect"
+  guide-mode:
+    # {0}: current mode display name
+    name: "Slimefun Guide Style: {0}"
+    normal: "Survival Mode"
+    cheat: "Cheat Mode"
+    click: "Click to change the guide style"
+  keybinds-open: "&aClick to open the guide keybind settings menu"
+  notice-missing-material:
+    name: "&bNotify missing ingredients: {0}"
+    lore:
+      - ""
+      - "&7You can now choose"
+      - "&7when using recipe completion,"
+      - "&7if there are not enough ingredients,"
+      - "&7whether to be notified of the missing ingredients"
+      - ""
+      - "&7⇨ &eClick to {0} notifying missing ingredients"
+  open-big-recipe:
+    name: "&bAuto-open large recipe menu: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing an item,"
+      - "&7its large recipe menu opens automatically. (if any)"
+      - ""
+      - "&7⇨ &eClick to {0} auto-opening the large recipe menu"
+  share-in:
+    name: "&bReceive shared items: {0}"
+    lore:
+      - ""
+      - "&7You can now choose"
+      - "&7when someone shares an item,"
+      - "&7whether to receive the message they send"
+      - ""
+      - "&7⇨ &eClick to {0} receiving shared items"
+  share-out:
+    name: "&bShare items with others: {0}"
+    lore:
+      - ""
+      - "&7You can now choose"
+      - "&7when pressing Q on an item in the guide,"
+      - "&7whether to share that item with others"
+      - ""
+      - "&7⇨ &eClick to {0} sharing items with others"
+  slimefun-id-display:
+    name: "&bSlimefun ID display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing an item,"
+      - "&7its Slimefun ID is displayed"
+      - ""
+      - "&7⇨ &eClick to {0} the Slimefun ID display"
+  recipe-complete-open-mode:
+    # {0}: mode display (with color codes)
+    name: "&bRecipe completion open mode: {0}"
+    # {0}: target mode (plain text)
+    click: "&7⇨ &eClick to switch the recipe completion open mode to {0}"
+    mode-inherit: "&4Reuse the previously opened menu"
+    mode-new: "&aOpen a new menu"
+    target-inherit: "reuse the previously opened menu"
+    target-new: "open a new menu"
+  recipe-complete-open: "&aClick to open the recipe completion settings menu"
+  emc-display:
+    name: "&bEMC value display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing a new item,"
+      - "&7its EMC value is displayed"
+      - ""
+      - "&7Note: this EMC value comes from EMCTech"
+      - "&7and does not equal the values of addons like FinalTech"
+      - "&7⇨ &eClick to {0} the EMC value display"
+  finaltech-display:
+    name: "&bFinalTech 2.0 EMC value display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing a new item,"
+      - "&7its FinalTech 2.0 EMC value is displayed"
+      - ""
+      - "&7Note: this EMC value comes from"
+      - "&7FinalTech 2.0"
+      - "&7and does not equal the values of legacy FinalTech, EMCTech or other addons"
+      - "&7⇨ &eClick to {0} the FinalTech 2.0 EMC value display"
+  finaltech-v1-display:
+    name: "&bLegacy FinalTech EMC value display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing a new item,"
+      - "&7its legacy FinalTech EMC value is displayed"
+      - ""
+      - "&7Note: this EMC value comes from"
+      - "&7legacy FinalTech"
+      - "&7and does not equal the values of FinalTech 2.0, EMCTech or other addons"
+      - "&7⇨ &eClick to {0} the legacy FinalTech EMC value display"
+  machine-stackable-display:
+    name: "&bLogicTech stackable display: {0}"
+    lore:
+      - ""
+      - "&7You can now choose whether"
+      - "&7when viewing an item,"
+      - "&7it shows whether the item can be stacked by LogicTech stack machines"
+      - ""
+      - "&7⇨ &eClick to {0} the LogicTech stackable display"
+  nearby-container:
+    name: "&aRecipe Completion Auto-fetch"
+    lore:
+      - "&7Recipe completion auto-fetch means that when fetching ingredients,"
+      - "&7raw materials are taken from nearby Slimefun containers"
+      - "&eSlimefun containers only"
+      # {0}: current value, {1}: maximum
+      - "&7Current radius: {0} (allowed range: 0~{1})"
+      - "&7⇨ &eClick to set the auto-fetch range"
+    # Original input interaction texts below
+    input-reach: "&aPlease enter the recipe completion auto-fetch range"
+    # {0}: maximum
+    input-range: "Please enter a positive integer between 0 and {0}"
+  recursive:
+    name: "&aRecipe Completion Depth"
+    lore:
+      - "&7The greater the depth, the longer it takes"
+      - "&7If an ingredient is missing, it will try to complete"
+      - "&7that ingredient's own ingredients, and so on; each round counts as one depth level"
+      - ""
+      # {0}: current value, {1}: maximum
+      - "&7Current depth: {0} (allowed range: 1~{1})"
+      - "&7⇨ &eClick to set the depth"
+    input-depth: "&aPlease enter the recipe completion depth"
+    # {0}: maximum
+    input-range: "Please enter a positive integer between 1 and {0}"
+
+# Display names and icons of recipe completion amount behaviours (CompletionBehaviour)
+behaviour:
+  single:
+    display: "1 item"
+  stack:
+    display: "1 stack"
+  icon:
+    # {0}: current behaviour description
+    name: "&aComplete {0} at a time"
+    lore: "&aClick to change"
+  stack-64:
+    display: "64 items"
+  custom:
+    display: "Custom amount"
+  times:
+    once: "1 stack"
+    suffix: " times"
+
+# /jeg timings performance report (component text sent to the receiver)
+profiler:
+  title: "===== JEG - Slimefun Profiler ====="
+  tick-total: "Total tick time: "
+  ticker-period: "Ticker period: "
+  rating-label: "Performance rating: "
+  machine-label: "Machine | "
+  chunk-label: "Chunk | "
+  plugin-label: "Addon | "
+  block-label: "Block | "
+  machine-id: "Machine ID"
+  machine-total: "Machine total time"
+  chunk-id: "Chunk position"
+  chunk-total: "Chunk total time"
+  plugin-id: "Addon ID"
+  plugin-total: "Addon total time"
+  block-time: "Machine time (ms)"
+  block-count: "Block count"
+  top-chunk: "Most time-consuming chunk"
+  top-block: "Most time-consuming block"
+  tp-top-chunk: "Click to teleport to the most time-consuming chunk"
+  tp-top-machine: "Click to teleport to the most time-consuming machine"
+  tp-prefix: "Teleport: "
+  tp-center-suffix: " center"
+  hover-detail: " (hover for details)"
+  no-permission: "You do not have permission to use this command!"
+  no-verbose-permission: "&c[JustEnoughGuide] You do not have permission to use the --verbose flag!"
+
+
+# ============================================================================
+# Addon English name -> display name mapping (data source for LocalHelper.addonLocals)
+# Keys are the addons' internal English names (case-sensitive); values are the
+# names shown in the guide. In the English locale the display name defaults to
+# the addon's own English name. Supports & color codes; the local-translate
+# config in config.yml overlays on top of this table.
+# ============================================================================
+addon-names:
+  Slimefun: "Slimefun"
+  ColoredEnderChests: "ColoredEnderChests"
+  DyedBackpacks: "DyedBackpacks"
+  EnderCargo: "EnderCargo"
+  EcoPower: "EcoPower"
+  ElectricSpawners: "ElectricSpawners"
+  ExoticGarden: "ExoticGarden"
+  ExtraGear: "ExtraGear"
+  ExtraHeads: "ExtraHeads"
+  HotbarPets: "HotbarPets"
+  luckyblocks-sf: "SlimefunLuckyBlocks" # Same as SlimefunLuckyBlocks
+  RedstoneConnector: "RedstoneConnector"
+  PrivateStorage: "PrivateStorage"
+  SlimefunOreChunks: "SlimefunOreChunks"
+  SlimyTreeTaps: "SlimyTreeTaps"
+  SoulJars: "SoulJars"
+  MoreTools: "MoreTools"
+  LiteXpansion: "LiteXpansion"
+  MobCapturer: "MobCapturer"
+  SoundMuffler: "SoundMuffler"
+  ExtraTools: "ExtraTools"
+  TranscEndence: "TranscEndence"
+  Liquid: "Liquid"
+  SlimefunWarfare: "SlimefunWarfare"
+  InfernalExpansion: "InfernalExpansion"
+  FluffyMachines: "FluffyMachines"
+  SlimyRepair: "SlimyRepair"
+  InfinityExpansion: "InfinityExpansion" # Avoid conflict with InfinityExpansion-Changed
+  FoxyMachines: "FoxyMachines"
+  GlobalWarming: "GlobalWarming"
+  GlobiaMachines: "GlobiaMachines"
+  DynaTech: "DynaTech"
+  GeneticChickengineering: "GeneticChickengineering" # Same as GeneticChickengineering-Reborn
+  GeneticChickengineering-Reborn: "GeneticChickengineering" # Same as GeneticChickengineering
+  ClayTech: "ClayTech" # Same as ClayTech-Fixed
+  ClayTech-Fixed: "ClayTech" # Same as ClayTech
+  SpaceTech: "SpaceTech" # Same as SpaceTech-Fixed
+  SpaceTech-Fixed: "SpaceTech" # Same as SpaceTech
+  FNAmplifications: "FNAmplifications"
+  SimpleMaterialGenerators: "SimpleMaterialGenerators"
+  Netheopoiesis: "Netheopoiesis"
+  Networks: "Networks" # Avoid conflict with Networks-Changed, (sometimes it is NetworksExpansion)
+  EMC2: "EMC2" # Avoid conflict with EquivalencyTech
+  Nexcavate: "Nexcavate"
+  SimpleStorage: "SimpleStorage"
+  SimpleUtils: "SimpleUtils"
+  AlchimiaVitae: "AlchimiaVitae"
+  SlimeTinker: "SlimeTinker"
+  PotionExpansion: "PotionExpansion"
+  FlowerPower: "FlowerPower"
+  Galactifun: "Galactifun"
+  Galactifun2: "Galactifun2"
+  ElementManipulation: "ElementManipulation"
+  CrystamaeHistoria: "CrystamaeHistoria"
+  DankTech: "DankTech"
+  DankTech2: "DankTech2"
+  Networks-Changed: "Networks (Changed)" # Avoid conflict with Networks
+  VillagerUtil: "VillagerUtil"
+  MissileWarfare: "MissileWarfare"
+  SensibleToolbox: "SensibleToolbox"
+  Endrex: "Endrex"
+  Bump: "Bump"
+  FinalTech: "FinalTech" # Same as FinalTECH
+  FinalTECH: "FinalTech" # Same as FinalTech
+  SlimefunLuckyBlocks: "SlimefunLuckyBlocks" # Same as luckyblocks-sf
+  FutureTech: "FutureTech"
+  DemonicExpansion: "DemonicExpansion"
+  BedrockTechnology: "BedrockTechnology"
+  SlimefunItemExpansion: "SlimefunItemExpansion"
+  SupplementalServiceableness: "SupplementalServiceableness"
+  GuizhanCraft: "GuizhanCraft"
+  Magmanimous: "Magmanimous"
+  UltimateGenerators-RC27: "UltimateGenerators" # Same as UltimateGenerators
+  UltimateGenerators: "UltimateGenerators" # Same as UltimateGenerators-RC27
+  UltimateGenerators2: "UltimateGenerators2"
+  CrispyMachine: "CrispyMachine"
+  Chocoholics: "ChocoHills" # Same as ChocoHills
+  ChocoHills: "ChocoHills" # Same as Chocoholics
+  draconic: "Draconic" # Same as DracFun
+  DracFun: "DracFun" # Same as draconic
+  EzSFAddon: "EzTech" # Same as EzTech, EzSlimeFunAddon
+  EzTech: "EzTech" # Same as EzSFAddon, EzSlimeFunAddon
+  EzSlimeFunAddon: "EzTech" # Same as EzSFAddon, EzTech
+  RandomExpansion: "RandomExpansion"
+  SlimyBees: "SlimyBees"
+  ObsidianExpansion: "ObsidianExpansion"
+  EMCTech: "EMCTech"
+  RelicsOfCthonia: "RelicsOfCthonia"
+  Supreme: "Supreme"
+  DyeBench: "DyeBench"
+  MiniBlocks: "MiniBlocks"
+  SpiritsUnchained: "SpiritsUnchained"
+  Cultivation: "Cultivation"
+  Gastronomicon: "Gastronomicon"
+  SmallSpace: "SmallSpace"
+  BetterReactor: "BetterReactor" # Avoid conflict with Fusion
+  VillagerTrade: "VillagerTrade"
+  SlimeFrame: "SlimeFrame"
+  AdvancedTech: "AdvancedTech"
+  Quaptics: "Quaptics"
+  CompressionCraft: "CompressionCraft"
+  ThermalFun: "ThermalFun"
+  FastMachines: "FastMachines"
+  MomoTech: "MomoTech"
+  LogicTech: "LogicTech" # Same as LogicTECH, a SlimefunCustomizer configuration
+  LogiTech: "LogicTech" # Same as LogiTECH, a Slimefun addon
+  LogicTECH: "LogicTech" # Same as LogicTech
+  LogiTECH: "LogicTech" # Same as LogiTech
+  SlimeAEPlugin: "SlimeAEPlugin"
+  SlimeChem: "SlimeChem"
+  WilderNether: "WilderNether"
+  MapJammers: "MapJammers"
+  Cakecraft: "Cakecraft" # Same as MyFirstAddon
+  SFMobDrops: "SFMobDrops"
+  Drugfun: "Drugfun"
+  SlimefunNukes: "SlimefunNukes"
+  SlimeCustomizer: "SlimeCustomizer" # Avoid conflict with RaySlimefunAddon, RykenSlimefunCustomizer, RykenSlimeCustomizer
+  RykenSlimeCustomizer: "RykenSlimeCustomizer" # Same as RykenSlimefunCustomizer, avoid conflict with RaySlimefunAddon
+  RykenSlimefunCustomizer: "RykenSlimefunCustomizer" # Same as RykenSlimeCustomizer, avoid conflict with RaySlimefunAddon
+  FinalTECH-Changed: "FinalTECH (Changed)"
+  BloodAlchemy: "BloodAlchemy" # Same as BloodyAlchemy
+  Laboratory: "Laboratory"
+  MobEngineering: "MobEngineering"
+  TsingshanTechnology: "TsingshanTechnology" # Same as TsingshanTechnology-Fixed
+  TsingshanTechnology-Fixed: "TsingshanTechnology" # Same as TsingshanTechnology
+  PomaExpansion: "PomaExpansion"
+  BuildingStaff: "BuildingStaff"
+  IDreamOfEasy: "IDreamOfEasy"
+  Magic8Ball: "Magic8Ball"
+  InfinityExpansionAutomation: "InfinityExpansionAutomation"
+  ZeroTech: "ZeroTech"
+  Ex-Limus: "ExLimus" # Same as ExLimus
+  NotEnoughAddons: "NotEnoughAddons"
+  SFWorldEdit: "SFWorldEdit" # Avoid conflict with SlimefunWorldedit
+  RSCEditor: "RSCEditor"
+  JustEnoughGuide: "JustEnoughGuide"
+  SummaryHelper: "SummaryHelper"
+  HardcoreSlimefun: "HardcoreSlimefun"
+  SFCalc: "SFCalc"
+  SfChunkInfo: "SfChunkInfo"
+  SlimefunAdvancements: "SlimefunAdvancements"
+  SlimeHUD: "SlimeHUD" # Same as SlimeHUDPlus
+  SlimeHUDPlus: "SlimeHUD" # Same as SlimeHUD
+  RaySlimefunAddon: "RaySlimefunAddon" # Avoid conflict with SlimeCustomizer, RykenSlimefunCustomizer, RykenSlimeCustomizer
+  SCrafter: "SCrafter" # Same as SlimefunZT
+  CrispyMachines: "CrispyMachines"
+  DimensionTraveler: "DimensionTraveler"
+  HardlessMachine: "HardlessMachine"
+  XingChengCraft: "XingChengCraft" # Same as XingChenCraft, XingCheng_Craft
+  XingChenCraft: "XingChengCraft" # Same as XingChengCraft, XingCheng_Craft
+  DefoLiationTech: "DefoliationTech" # Same as DefoliationTech
+  HaimanTech2: "HaimanTech2"
+  HaimanTech: "HaimanTech"
+  InfiniteExtensionV2: "InfiniteExtensionV2"
+  InfiniteExtension: "InfiniteExtension"
+  OrangeTech: "OrangeTech"
+  GreedAndCreation: "GreedAndCreation"
+  BocchiTechnology: "BocchiTechnology" # Same as Bocchi_Technology
+  Bocchi_Technology: "BocchiTechnology" # Same as BocchiTechnology
+  OreTech: "OreTech"
+  HLGtech: "HLGtech" # Avoid conflict with MobTech
+  InfiniteExtensionV2-Reconfiguration: "InfiniteExtensionV2 (Reconfiguration)"
+  BigSnakeTech: "BigSnakeTech" # Same as BigSnake-Tech
+  BigSnake-Tech: "BigSnakeTech" # Same as BigSnakeTech
+  EpoTech: "EpoTech"
+  EnchanterLimit: "EnchanterLimit"
+  BlockLimiter: "BlockLimiter"
+  SfItemsExporter: "SfItemsExporter"
+  SlimeGlue: "SlimeGlue"
+  KeepSoulbound: "KeepSoulbound"
+  SlimeFunItemBanned: "SlimeFunItemBanned"
+  Azap: "Azap"
+  CringleBosses: "CringleBosses"
+  SlimefunNotchApple: "SlimefunNotchApple"
+  Huolaiy: "Huolaiy"
+  WonderfulTransmitter: "WonderfulTransmitter"
+  OreGeneration: "OreGeneration" # Avoid conflict with Mineralgenerator
+  OreGenerationExtension: "OreGenerationExtension"
+  SlimeSec: "SlimeSec"
+  Paradoxium: "Paradoxium"
+  LuckyPandas: "LuckyPandas"
+  PhoenixSciences: "PhoenixSciences"
+  DarkMatter: "DarkMatter"
+  GeneticManipulation: "GeneticManipulation"
+  MoneyAndThings: "MoneyAndThings"
+  BeyondHorizons: "BeyondHorizons"
+  ChestTerminal: "ChestTerminal"
+  Hohenheim: "Hohenheim" # Same as hohenheim
+  BetterFarming: "BetterFarming" # Same as betterfarming
+  NewBeginnings: "NewBeginnings" # Same as New-Beginnings
+  EndCombat: "EndCombat"
+  EnderPanda: "EnderPanda"
+  SlimeVoid: "SlimeVoid" # Same as SlimefunVoid
+  ArcaneExploration: "ArcaneExploration"
+  MagicXpansion: "MagicXpansion"
+  SlimeQuest: "SlimeQuest"
+  CompressedMachines: "CompressedMachines"
+  DisguiseCookie: "DisguiseCookie"
+  FireSlime: "FireSlime"
+  NetherEnough: "NetherEnough"
+  BarrelWiper: "BarrelWiper"
+  BearFluidTanks: "BearFluidTanks"
+  Tofu-Addons: "Tofu-Addons"
+  AdditionalWeaponry: "AdditionalWeaponry"
+  BoxOfChocolates: "BoxOfChocolates"
+  MagicPowder: "MagicPowder" # Same as magic-powder
+  XpCreator: "XpCreator"
+  SlimefunCombat: "SlimefunCombat"
+  ObsidianArmor: "ObsidianArmor" # Same as Obsidian-Armor
+  FinalGenerations: "FinalGenerations"
+  Fusion: "Fusion" # Avoid conflict with BetterReactor
+  Slimedustry: "Slimedustry"
+  Spikes: "Spikes"
+  SlimeRP: "SlimeRP"
+  Brewery: "Brewery" # Avoid conflict with BreweryMenu
+  EquivalencyTech: "EquivalencyTech" # Avoid conflict with EMC2
+  GeyserHeads: "GeyserHeads"
+  VariousClutter: "VariousClutter"
+  Mineralgenerator: "Mineralgenerator" # Avoid conflict with OreGeneration
+  CivilizationEvolution: "CivilizationEvolution" # Avoid conflict with AgTech, ProductState
+  RemiliasUtilities: "RemiliasUtilities"
+  BetterChests: "BetterChests"
+  SlimeFood: "SlimeFood"
+  SlimeVision: "SlimeVision"
+  WorldeditSlimefun: "WorldeditSlimefun" # Avoid conflict with SFWorldedit
+  MinimizeFactory: "MinimizeFactory"
+  InfinityCompress: "InfinityCompress"
+  SlimeFrameExtension: "SlimeFrameExtension"
+  BreweryMenu: "BreweryMenu" # Avoid conflict with Brewery
+  MySlimefunAddon: "MySlimefunAddon"
+  MyFirstAddon: "MyFirstAddon" # Same as Cakecraft
+  StackMachine: "StackMachine" # Avoid conflict with SlimefunStackMachine
+  SlimefunStackMachine: "SlimefunStackMachine" # Avoid conflict with StackMachine
+  CraftableEnchantments: "CraftableEnchantments"
+  sj_Expansion: "sj_Expansion"
+  SlimefunZT: "SlimefunZT" # Same as SCraft
+  SlimefunAddon: "SlimefunAddon"
+  AngleTech: "AngleTech"
+  magicexpansion: "MagicExpansion" # Same as MagicExpansion, avoid conflict with Magic
+  MagicExpansion: "MagicExpansion" # Same as magicexpansion, avoid conflict with Magic
+  SlimefunHopper: "SlimefunHopper"
+  SlimefunAccessor: "SlimefunAccessor"
+  ExoticGardenComplex: "ExoticGarden" # Same as ExoticGarden
+  magic-powder: "MagicPowder" # Same as MagicPowder
+  Obsidian-Armor: "ObsidianArmor" # Same as ObsidianArmor
+  BloodyAlchemy: "BloodyAlchemy" # Same as BloodAlchemy
+  hohenheim: "Hohenheim" # Same as Hohenheim
+  HALsAddon: "HALsAddon" # Same as slimestack
+  slimestack: "slimestack" # Same as HALsAddon
+  SlimefunVoid: "SlimefunVoid" # Same as SlimeVoid
+  betterfarming: "BetterFarming" # Same as BetterFarming
+  New-Beginnings: "NewBeginnings" # Same as NewBeginnings
+  ExLimus: "ExLimus" # Same as Ex-Limus
+  Aeterum: "Aeterum"
+  PoseidonAddon: "PoseidonAddon"
+  Aircraft: "Aircraft"
+  InfinityExpansion2: "InfinityExpansion2"
+  EtherTech: "EtherTech"
+  SlimefunTimeit: "SlimefunTimeit"
+  AsianStarProgram: "AsianStarProgram"
+  AgTech: "AgTech - RSC" # Avoid conflict with CivilizationEvolution, ProductState
+  CavernTech: "CavernTech"
+  Creation: "Creation"
+  Greed: "Greed"
+  HoosierTech: "HoosierTech"
+  HorizonsGears: "HorizonsGears"
+  langui: "langui"
+  Magic: "Magic" # Same as MagicExpansion, magicexpansion
+  MetaCoin: "MetaCoin"
+  MobSimulationPlus: "MobSimulationPlus"
+  MoreUniqueTools: "MoreUniqueTools"
+  PinksheepTech: "PinksheepTech"
+  PinksheepTech_EpoTech: "PinksheepTech EpoTech"
+  RepairStation: "RepairStation" # Same as SlimeCustomizerRepairStation
+  SlimeCustomizerRepairStation: "RepairStation" # Same as RepairStation
+  SlimefunNetherTech2: "SlimefunNetherTech2"
+  snion: "snion"
+  SuperFood: "SuperFood"
+  Typhfun: "Typhfun"
+  WolfyMachines: "WolfyMachines"
+  XingCheng_Craft: "XingChengCraft" # Same as XingChengCraft, XingChenCraft
+  WorldTaste: "WorldTaste"
+  Automation: "Automation"
+  MobTech: "MobTech" # Avoid conflict with HLGtech
+  Strophodungeons: "Strophodungeons"
+  SFTeacher: "SFTeacher"
+  Slimefunexpansion: "Slimefunexpansion"
+  HiveCorporation: "HiveCorporation"
+  BlackFishTech: "BlackFishTech"
+  MerakTech: "MerakTech"
+  TinselStar: "TinselStar"
+  Annihilation_Tech: "AnnihilationTech" # Same as AnnihilationTech
+  AnnihilationTech: "AnnihilationTech" # Same as Annihilation_Tech
+  HiServerTech: "HiServerTech"
+  DefoliationTech: "DefoliationTech" # Same as DefoLiationTech
+  HeadQuantumStorage: "HeadQuantumStorage"
+  LengShangTech: "LengShangTech"
+  MuzhouTech: "MuzhouTech"
+  DFD_InfiniteExtensionV2: "DFD - InfiniteExtensionV2 Rebuilt"
+  DFD_Expand: "DFD - Expand"
+  Blocktreetech: "Blocktreetech"
+  TinCraft: "&kabc &fTinCraft &kabc&r"
+  InfinityExpansion-Changed: "InfinityExpansion (Changed)" # Avoid conflict with InfinityExpansion
+  fm_tech: "fm_tech"
+  Supermarket: "Supermarket"
+  HseerTech: "HseerTech"
+  ZeroSequenceTechnique: "ZeroSequenceTechnique"
+  OriginTech: "OriginTech"
+  SimpleTech: "SimpleTech"
+  Komutech: "Komutech"
+  SlimefunInfiniteBlocks: "SlimefunInfiniteBlocks"
+  RSC_YunQi_History: "RSC YunQi History"
+  fvvtech: "fvvtech"
+  AeroDragonTech: "AeroDragonTech"
+  REGS: "REGS"
+  FengQi_Tech: "FengQi Tech"
+  YINGMO: "YINGMO" # Same as SakuraLoveTech
+  PandaTech: "PandaTech"
+  GLTC121: "GLTC121"
+  GLTC: "GLTC" # The jar version of GLTC
+  SLTech: "SLTech"
+  EpoTech_Branch: "EpoTech Branch"
+  SakuraLoveTech: "SakuraLoveTech" # Same as YINGMO
+  SlimeBotania: "SlimeBotania"
+  ProductState: "ProductState" # Avoid conflict with CivilizationEvolution, AgTech
+  NEKO_TECH: "NEKO_TECH"
+  GalaxyTech: "GalaxyTech"
+  xingmian: "xingmian"
+  SlimeEasy: "SlimeEasy"
+  TangranTech: "TangranTech"
+  LengShangEvo: "LengShangEvo"
+  gs: "gs"
+
+# icons:
+#   example:
+#     material: BOOK
+#     name: "&bExample Icon"
+#     lore: |-
+#       &7This is an example lore line
+#       &8Second line
