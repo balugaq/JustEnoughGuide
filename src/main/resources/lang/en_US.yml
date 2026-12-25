@@ -622,6 +622,7 @@ misc:
   unknown-recipe: "&4We don't know how to display this recipe :/"
   unknown-addon: "Unknown addon"
   click-copy: "Click to copy"
+  click-copy-all: "Click to copy all"
   group-tier-book: "&aItem Group Tier Editor Book"
   vanilla-items-title: "Vanilla Items"
   keybind-select-parent: "&6Select the keybind set to edit"

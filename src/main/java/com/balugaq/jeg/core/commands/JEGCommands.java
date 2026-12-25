@@ -49,6 +49,7 @@ import io.github.thebusybiscuit.slimefun4.utils.ChestMenuUtils;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
 import net.guizhanss.minecraft.guizhanlib.gugu.minecraft.helpers.inventory.ItemStackHelper;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -262,8 +263,10 @@ public class JEGCommands extends BaseCommand {
     public void onServerInfo(CommandSender sender) {
         List<String> lines = buildServerInfoLines();
         if (sender instanceof Player player) {
+            String fullText = String.join("\n", lines);
+            Component hover = Component.text(Lang.t("misc.click-copy-all"), NamedTextColor.YELLOW);
             for (String line : lines) {
-                player.sendMessage(ClipboardUtil.makeComponentPaper(Component.text(line), line));
+                player.sendMessage(ClipboardUtil.makeComponentPaper(Component.text(line), hover, fullText));
             }
         } else {
             for (String line : lines) {

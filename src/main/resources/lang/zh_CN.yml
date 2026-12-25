@@ -613,6 +613,7 @@ misc:
   unknown-recipe: "&4我们不知道如何展示该配方 :/"
   unknown-addon: "未知附属"
   click-copy: "点击复制"
+  click-copy-all: "点击复制全部"
   group-tier-book: "&a物品组调位书"
   vanilla-items-title: "原版物品"
   keybind-select-parent: "&6选择你要编辑的按键控制集"
