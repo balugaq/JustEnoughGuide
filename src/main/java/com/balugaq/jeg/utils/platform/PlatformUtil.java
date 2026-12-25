@@ -55,7 +55,7 @@ public class PlatformUtil {
         purpur = classExist("org.purpurmc.purpur.util.permissions.PurpurPermissions"); // > pufferfish
         folia = classExist("io.papermc.paper.threadedregions.RegionizedServer"); // > paper
         leaf = classExist("org.leavesmc.leaves.entity.photographer.PhotographerManager"); // > paper
-        // Leaves 1.21 移除了 LeavesConfigValue，需回退到版本号字符串判定
+        // Leaves 1.21 还没有 LeavesConfigValue，需回退到版本号字符串判定
         leaves = classExist("org.leavesmc.leaves.config.LeavesConfigValue")
             || Bukkit.getVersionMessage().contains("Leaves"); // > paper
     }
