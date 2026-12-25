@@ -140,3 +140,4 @@ gradle.properties
 .workbuddy
 tools/
 .trellis/
+.codegraph/

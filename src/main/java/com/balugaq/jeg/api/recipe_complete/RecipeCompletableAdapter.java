@@ -49,12 +49,17 @@ public interface RecipeCompletableAdapter {
             23, 24, 25, 10, 11, 12, 14, 15, 16
         };
 
+        ItemStack jegButton = Converter.getItem(Models.jegRecipeCompleteButton());
         for (int slot : slots) {
             if (slot >= blockMenu.getSize()) {
                 continue;
             }
 
             ItemStack existing = blockMenu.getItemInSlot(slot);
+
+            if (StackUtils.itemsMatch(existing, jegButton)) {
+                return;
+            }
 
             if (StackUtils.itemsMatch(existing, ChestMenuUtils.getBackground()) || StackUtils.itemsMatch(existing, ChestMenuUtils.getInputSlotTexture()) || StackUtils.itemsMatch(existing, ChestMenuUtils.getOutputSlotTexture())) {
                 addJEGButton(slimefunItem, blockMenu, slot);

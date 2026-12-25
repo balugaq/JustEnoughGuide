@@ -56,6 +56,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author balugaq
@@ -63,6 +64,16 @@ import java.util.HashMap;
  */
 @NullMarked
 public class JustEnoughGuideIntegrationMain implements Integration {
+    private static final Map<String, BlockMenuPreset> ORIGINAL_PRESETS = new HashMap<>();
+
+    private static BlockMenuPreset unwrap(BlockMenuPreset preset) {
+        BlockMenuPreset current = preset;
+        while (current instanceof JEGBlockMenuPreset wrapper && wrapper.getPreset() != null) {
+            current = wrapper.getPreset();
+        }
+        return current;
+    }
+
     @Override
     public String getHookPlugin() {
         return JustEnoughGuide.getInstance().getRepo();
@@ -126,7 +137,7 @@ public class JustEnoughGuideIntegrationMain implements Integration {
             Debug.debug("Added RecipeComplete Buttons at: ");
             int count = 0;
             for (var entry : new HashMap<>(Slimefun.getRegistry().getMenuPresets()).entrySet()) {
-                BlockMenuPreset preset = entry.getValue();
+                BlockMenuPreset preset = unwrap(entry.getValue());
 
                 SlimefunItem sf = SlimefunItem.getById((preset.getID()));
                 if (sf == null || !RecipeCompletableRegistry.getAllRecipeCompletableBlocks().contains(sf)) {
@@ -139,6 +150,7 @@ public class JustEnoughGuideIntegrationMain implements Integration {
                 }
 
                 new JEGBlockMenuPreset(preset);
+                ORIGINAL_PRESETS.put(preset.getID(), preset);
                 Debug.debug(sf);
 
                 count++;
@@ -148,15 +160,53 @@ public class JustEnoughGuideIntegrationMain implements Integration {
                 .map(SlimefunChunkData::getAllBlockData)
                 .flatMap(Collection::stream)
                 .forEach(bd -> {
-                    if (bd.getBlockMenu() != null) {
-                        var n = new BlockMenu(Slimefun.getRegistry().getMenuPresets().get(bd.getBlockMenu().getPreset().getID()), bd.getLocation());
-                        ReflectionUtil.setValue(bd, "menu", n);
+                    BlockMenu oldMenu = bd.getBlockMenu();
+                    if (oldMenu == null) {
+                        return;
                     }
+                    BlockMenuPreset newPreset = Slimefun.getRegistry().getMenuPresets().get(oldMenu.getPreset().getID());
+                    if (newPreset == null || newPreset == oldMenu.getPreset()) {
+                        return;
+                    }
+                    // 复用原 Inventory，否则两参构造只会填入预设背景而清空机器内物品
+                    BlockMenu newMenu = new BlockMenu(newPreset, bd.getLocation(), oldMenu.getInventory());
+                    newPreset.newInstance(newMenu, bd.getLocation().getBlock());
+                    ReflectionUtil.setValue(bd, "menu", newMenu);
                 });
         }
     }
 
     @Override
     public void onDisable() {
+        if (ORIGINAL_PRESETS.isEmpty()) {
+            return;
+        }
+
+        Map<String, BlockMenuPreset> menuPresets = Slimefun.getRegistry().getMenuPresets();
+        for (Map.Entry<String, BlockMenuPreset> entry : ORIGINAL_PRESETS.entrySet()) {
+            if (menuPresets.get(entry.getKey()) instanceof JEGBlockMenuPreset) {
+                menuPresets.put(entry.getKey(), entry.getValue());
+            }
+        }
+
+        Slimefun.getDatabaseManager().getBlockDataController().getAllLoadedChunkData().stream()
+            .map(SlimefunChunkData::getAllBlockData)
+            .flatMap(Collection::stream)
+            .forEach(bd -> {
+                BlockMenu oldMenu = bd.getBlockMenu();
+                if (oldMenu == null || !(oldMenu.getPreset() instanceof JEGBlockMenuPreset)) {
+                    return;
+                }
+                BlockMenuPreset original = ORIGINAL_PRESETS.get(oldMenu.getPreset().getID());
+                if (original == null) {
+                    return;
+                }
+                // 复用原 Inventory 并还原预设背景与点击处理器，避免清掉机器内物品
+                BlockMenu restored = new BlockMenu(original, bd.getLocation(), oldMenu.getInventory());
+                ReflectionUtil.invokeMethod(original, "clone", restored);
+                ReflectionUtil.setValue(bd, "menu", restored);
+            });
+
+        ORIGINAL_PRESETS.clear();
     }
 }
