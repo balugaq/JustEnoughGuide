@@ -30,7 +30,7 @@ import co.aikar.commands.annotation.Syntax;
 import co.aikar.commands.annotation.Values;
 import com.balugaq.jeg.api.groups.SearchGroup;
 import com.balugaq.jeg.core.lang.Lang;
-import com.balugaq.jeg.core.listeners.ReplacementCardAdaptItemListener;
+import com.balugaq.jeg.core.listeners.SlimefunCommandInterceptorListener;
 import com.balugaq.jeg.core.profiler.JEGProfiler;
 import com.balugaq.jeg.core.profiler.JEGProfilerManager;
 import com.balugaq.jeg.implementation.JustEnoughGuide;
@@ -330,11 +330,11 @@ public class JEGCommands extends BaseCommand {
             }
         }
 
-        ReplacementCardAdaptItemListener.passThrough();
+        SlimefunCommandInterceptorListener.passThrough();
         try {
             Bukkit.dispatchCommand(sender, command.toString());
         } finally {
-            ReplacementCardAdaptItemListener.endPassThrough();
+            SlimefunCommandInterceptorListener.endPassThrough();
         }
     }
 

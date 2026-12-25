@@ -43,18 +43,20 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
+ * 接管 /sf 的 banitem / unbanitem / timings：取消原事件改走 JEG 实现（banitem 联动 replacement card 联动物品，timings 走 JEGProfiler）。
+ *
  * @author balugaq
  * @since 2.1
  */
 @SuppressWarnings({"unused", "deprecation"})
 @NullMarked
-public class ReplacementCardAdaptItemListener implements Listener {
+public class SlimefunCommandInterceptorListener implements Listener {
     private static final Set<UUID> noticedPlayers = new HashSet<>();
     private static boolean noticedConsole = false;
     private static final Set<UUID> timingsNoticedPlayers = new HashSet<>();
     private static boolean timingsNoticedConsole = false;
 
-    // /jeg sf <cmd> 透传原版时置位，使本监听器放行而不重复接管
+    // /jeg sf <cmd> 要按原版执行，防止 dispatchCommand 被某些服务端/插件再转一道 preprocess 时又被本监听器接管
     private static final ThreadLocal<Boolean> PASS_THROUGH = ThreadLocal.withInitial(() -> false);
 
     public static void passThrough() {

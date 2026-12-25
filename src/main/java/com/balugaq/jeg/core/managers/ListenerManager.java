@@ -27,7 +27,7 @@ import com.balugaq.jeg.core.listeners.GuideListener;
 import com.balugaq.jeg.core.listeners.MenuListener;
 import com.balugaq.jeg.core.listeners.RTSListener;
 import com.balugaq.jeg.core.listeners.RecipeCompletableListener;
-import com.balugaq.jeg.core.listeners.ReplacementCardAdaptItemListener;
+import com.balugaq.jeg.core.listeners.SlimefunCommandInterceptorListener;
 import com.balugaq.jeg.core.listeners.SlimefunGuideOptionPatchFixListener;
 import com.balugaq.jeg.core.listeners.SlimefunIdPatchListener;
 import com.balugaq.jeg.core.listeners.SlimefunRegistryFinalizeListener;
@@ -88,7 +88,7 @@ public class ListenerManager extends AbstractManager {
         }
         listeners.add(new SlimefunGuideOptionPatchFixListener());
         listeners.add(new SlimefunRegistryFinalizeListener());
-        listeners.add(new ReplacementCardAdaptItemListener());
+        listeners.add(new SlimefunCommandInterceptorListener());
         listeners.add(new GuideHistoryPatchListener());
     }
 
@@ -126,7 +126,7 @@ public class ListenerManager extends AbstractManager {
         }
         RTSListener.quitAllRTS();
         GuideListener.unload();
-        ReplacementCardAdaptItemListener.unload();
+        SlimefunCommandInterceptorListener.unload();
         SlimefunGuideOptionPatchFixListener.restore();
         WatchdogHandler.restore();
     }
