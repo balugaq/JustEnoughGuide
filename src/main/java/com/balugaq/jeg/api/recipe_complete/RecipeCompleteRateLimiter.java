@@ -43,6 +43,11 @@ public class RecipeCompleteRateLimiter {
     private RecipeCompleteRateLimiter() {
     }
 
+    public static void shutdown() {
+        LAST_CLICK.clear();
+        WINDOW_CLICKS.clear();
+    }
+
     /**
      * @return true 表示本次开启放行；false 表示被限流（不记录本次点击）
      */

@@ -88,6 +88,29 @@ public class SpecialMenuProvider {
         IntegrationManager.scheduleRun(SpecialMenuProvider::loadConfigurationInternal);
     }
 
+    public static void unload() {
+        ENABLED_FinalTECH = false;
+        ENABLED_Nexcavate = false;
+        ENABLED_LogiTech = false;
+        ENABLED_InfinityExpansion = false;
+        ENABLED_ObsidianExpansion = false;
+        ENABLED_Galactifun = false;
+        methodRecipeItemGroup_getBySlimefunItem = null;
+        methodPlayerProgress_get = null;
+        methodNEGUI_openRecipe = null;
+        methodNEGUI_openResearchScreen = null;
+        methodNexcavateRegistry_getResearchMap = null;
+        objectNexcavate_registry = null;
+        methodInfinityGroup_openInfinityRecipe = null;
+        objectInfinityExpansion_INFINITY = null;
+        constructorInfinityExpansion_BackEntry = null;
+        classInfinityExpansion_Singularity = null;
+        methodObsidianExpansion_openFORGERecipe = null;
+        constructorObsidianExpansion_BackEntry = null;
+        objectGalactifun_ASSEMBLY_CATEGORY = null;
+        methodGalactifun_displayItem = null;
+    }
+
     @CallTimeSensitive(CallTimeSensitive.AfterIntegrationsLoaded)
     private static void loadConfigurationInternal() {
         ENABLED_FinalTECH = JustEnoughGuide.getIntegrationManager().isEnabledFinalTECH();

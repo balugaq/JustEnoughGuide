@@ -40,6 +40,10 @@ import java.util.Set;
 public class RecipeCompletableRegistry {
     private static final Map<SlimefunItem, RecipeCompletableInjector> injectors = new HashMap<>();
 
+    public static void shutdown() {
+        injectors.clear();
+    }
+
     /**
      * @param slimefunItem the {@link SlimefunItem} to add
      * @see RecipeCompletableListener.NotApplicable

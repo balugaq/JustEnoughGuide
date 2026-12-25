@@ -79,6 +79,10 @@ public class CERCalculator {
         IntegrationManager.scheduleRun(CERCalculator::loadInternal);
     }
 
+    public static void unload() {
+        machines.clear();
+    }
+
     @CallTimeSensitive(CallTimeSensitive.AfterIntegrationsLoaded)
     @ApiStatus.Internal
     private static void loadInternal() {

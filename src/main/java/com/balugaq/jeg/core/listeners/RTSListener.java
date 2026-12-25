@@ -362,6 +362,18 @@ public class RTSListener implements Listener {
         }
     }
 
+    public static void quitAllRTS() {
+        for (Player player : new ArrayList<>(openingPlayers.keySet())) {
+            tryQuitRTS(player);
+        }
+        openingPlayers.clear();
+        cheatItems.clear();
+        RTSSearchGroup.RTS_PLAYERS.clear();
+        RTSSearchGroup.RTS_SEARCH_TERMS.clear();
+        RTSSearchGroup.RTS_SEARCH_GROUPS.clear();
+        RTSSearchGroup.RTS_PAGES.clear();
+    }
+
     /**
      * Restores the player's inventory when they join the server.
      *

@@ -50,6 +50,10 @@ public class MultiBlockBuilder {
         IntegrationManager.scheduleRunPostRegistryFinalized(MultiBlockBuilder::loadInternal);
     }
 
+    public static void unload() {
+        items.clear();
+    }
+
     @CallTimeSensitive(CallTimeSensitive.AfterSlimefunLoaded)
     private static void loadInternal() {
         for (SlimefunItem sf : new ArrayList<>(Slimefun.getRegistry().getAllSlimefunItems())) {

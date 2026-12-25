@@ -17,10 +17,13 @@
 
 package com.balugaq.jeg.api.recipe_complete.source;
 
+import com.balugaq.jeg.api.recipe_complete.RecipeCompleteRateLimiter;
 import com.balugaq.jeg.api.recipe_complete.RecipeCompleteSession;
+import com.balugaq.jeg.api.recipe_complete.RecipeCompletableRegistry;
 import com.balugaq.jeg.core.listeners.RecipeCompletableListener;
 import com.balugaq.jeg.implementation.JustEnoughGuide;
 import com.balugaq.jeg.implementation.items.ReplacementCardAdapter;
+import com.balugaq.jeg.utils.RecipeCompletionUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import lombok.Getter;
 import org.bukkit.inventory.ItemStack;
@@ -87,6 +90,11 @@ public class RecipeCompleteProvider {
     public static void shutdown() {
         sources.clear();
         specialRecipeHandlers.clear();
+        RecipeCompletableListener.shutdown();
+        RecipeCompletableRegistry.shutdown();
+        RecipeCompleteSession.shutdown();
+        RecipeCompleteRateLimiter.shutdown();
+        RecipeCompletionUtils.missingMaterials.clear();
     }
 
     @Range(from = 0, to = Long.MAX_VALUE)

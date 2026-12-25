@@ -270,6 +270,18 @@ public class SearchGroup extends BaseGroup<SearchGroup> {
         JustEnoughGuide.runLaterAsync(SearchGroupLoader::load, 3L);
     }
 
+    public static void unload() {
+        LOADED = false;
+        searchTerms.clear();
+        KEYWORD_CACHE.clear();
+        DISPLAY_RECIPES_CACHE.clear();
+        SPECIAL_CACHE.clear();
+        DISPLAY_ITEM_NAMES_CACHE.clear();
+        ENABLED_ITEMS.clear();
+        AVAILABLE_ITEMS.clear();
+        SearchGroupLoader.unload();
+    }
+
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean inBanlist(SlimefunItem slimefunItem) {
         return inBanlist(slimefunItem.getItemName());

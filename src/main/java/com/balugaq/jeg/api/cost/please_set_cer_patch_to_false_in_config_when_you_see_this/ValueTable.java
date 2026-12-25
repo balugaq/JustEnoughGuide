@@ -54,6 +54,10 @@ public class ValueTable {
         IntegrationManager.scheduleRunAsync(ValueTable::loadInternal);
     }
 
+    public static void unload() {
+        valueMap.clear();
+    }
+
     @CallTimeSensitive(CallTimeSensitive.AfterSlimefunLoaded)
     @ApiStatus.Internal
     private static void loadInternal() {

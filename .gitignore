@@ -141,3 +141,5 @@ gradle.properties
 tools/
 .trellis/
 .codegraph/
+.codebuddy/
+.gitattributes

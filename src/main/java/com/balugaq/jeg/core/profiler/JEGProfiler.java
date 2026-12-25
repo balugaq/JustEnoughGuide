@@ -54,6 +54,7 @@ public class JEGProfiler extends SlimefunProfiler {
     public static final int MAX_TOP_ITEMS = 20;
 
     private static @Nullable JEGProfiler instance;
+    private static @Nullable SlimefunProfiler originalProfiler;
 
     private final Object2BooleanOpenHashMap<CommandSender> waiting = new Object2BooleanOpenHashMap<>();
 
@@ -70,6 +71,7 @@ public class JEGProfiler extends SlimefunProfiler {
         if (plugin == null) return null;
 
         JEGProfiler profiler = new JEGProfiler();
+        SlimefunProfiler previous = ReflectionUtil.getValue(plugin, "profiler", SlimefunProfiler.class);
 
         if (!ReflectionUtil.setValue(plugin, "profiler", profiler)) {
             JustEnoughGuide.getInstance().getLogger()
@@ -85,8 +87,18 @@ public class JEGProfiler extends SlimefunProfiler {
             return null;
         }
 
+        originalProfiler = previous;
         instance = profiler;
         return profiler;
+    }
+
+    public static void uninstall() {
+        Slimefun plugin = Slimefun.instance();
+        if (instance != null && plugin != null) {
+            ReflectionUtil.setValue(plugin, "profiler", originalProfiler);
+        }
+        originalProfiler = null;
+        instance = null;
     }
 
     public static @Nullable JEGProfiler getInstance() {

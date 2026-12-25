@@ -55,6 +55,17 @@ public class WatchdogHandler implements Listener {
         ReflectionUtil.setValue(instance, "stopping", false);
     }
 
+    public static void restore() {
+        if (instance == null) {
+            return;
+        }
+        long current = ReflectionUtil.getValue(instance, "timeoutTime", long.class);
+        Boolean stopping = ReflectionUtil.getValue(instance, "stopping", Boolean.class);
+        if (current != timeoutTime || Boolean.TRUE.equals(stopping)) {
+            enableWatchdog();
+        }
+    }
+
     @EventHandler
     public void controlWatchdog(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();

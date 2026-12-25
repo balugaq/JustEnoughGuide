@@ -93,6 +93,7 @@ public final class JEGProfilerManager {
         }
 
         installed = false;
+        JEGProfiler.uninstall();
         JustEnoughGuide.getInstance().getLogger()
                 .info("[JEG] Profiler disabled, restored " + restored + " machine tickers");
     }

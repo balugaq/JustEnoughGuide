@@ -107,6 +107,18 @@ public class RecipeCompletableListener implements ItemPatchListener {
     public static final Map<NamespacedKey, PlayerInventoryItemSeeker> PLAYER_INVENTORY_ITEM_GETTERS = new HashMap<>();
     private static @UnknownNullability ItemStack RECIPE_COMPLETABLE_BOOK_ITEM = null;
 
+    public static void shutdown() {
+        LAST_EVENTS.clear();
+        GUIDE_HISTORY.clear();
+        PROFILE_CALLBACKS.clear();
+        listening.clear();
+        INGREDIENT_SLOTS.clear();
+        NOT_APPLICABLE_ITEMS.clear();
+        DISPENSER_LISTENING.clear();
+        PLAYER_INVENTORY_ITEM_GETTERS.clear();
+        RECIPE_COMPLETABLE_BOOK_ITEM = null;
+    }
+
     /**
      * @param slimefunItem the {@link SlimefunItem} to add
      * @see NotApplicable

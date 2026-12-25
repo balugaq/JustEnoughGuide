@@ -65,6 +65,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @SuppressWarnings({"deprecation", "unused", "ConstantValue"})
 public class RecipeCompleteSession {
     private static Map<Player, RecipeCompleteSession> SESSIONS = new ConcurrentHashMap<>();
+
+    public static void shutdown() {
+        SESSIONS.clear();
+    }
     private final Map<ItemSource, Object> cache = new HashMap<>();
     private final Set<ItemSource> notHandleable = new HashSet<>();
     private final Map<ItemStack, Set<ItemSource>> itemNotIn = new HashMap<>();

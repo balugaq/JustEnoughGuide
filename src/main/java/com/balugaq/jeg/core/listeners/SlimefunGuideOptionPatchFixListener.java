@@ -26,12 +26,15 @@ import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * @author balugaq
  * @since 2.1
  */
 public class SlimefunGuideOptionPatchFixListener implements Listener {
+    private static volatile @Nullable Boolean originalResearchFireworks = null;
+
     @EventHandler(priority = EventPriority.MONITOR)
     public void onResearch(ResearchUnlockEvent event) {
         if (!FireworksOption.isEnabled(event.getPlayer()) && Slimefun.getConfigManager().isResearchFireworkEnabled()) {
@@ -44,9 +47,24 @@ public class SlimefunGuideOptionPatchFixListener implements Listener {
     }
 
     private void doFix() {
+        if (originalResearchFireworks == null) {
+            originalResearchFireworks = Slimefun.getConfigManager().isResearchFireworkEnabled();
+        }
         ReflectionUtil.setValue(Slimefun.getConfigManager(), "researchFireworks", false);
         JustEnoughGuide.runLaterAsync(() -> {
-            ReflectionUtil.setValue(Slimefun.getConfigManager(), "researchFireworks", true);
+            Boolean original = originalResearchFireworks;
+            if (original != null) {
+                ReflectionUtil.setValue(Slimefun.getConfigManager(), "researchFireworks", original);
+                originalResearchFireworks = null;
+            }
         }, 2L);
+    }
+
+    public static void restore() {
+        Boolean original = originalResearchFireworks;
+        if (original != null) {
+            originalResearchFireworks = null;
+            ReflectionUtil.setValue(Slimefun.getConfigManager(), "researchFireworks", original);
+        }
     }
 }

@@ -155,5 +155,6 @@ public class FinalTechIntegrationMain implements Integration {
         for (SlimefunItem slimefunItem : handledSlimefunItems) {
             RecipeCompletableRegistry.unregisterRecipeCompletable(slimefunItem);
         }
+        handledSlimefunItems.clear();
     }
 }

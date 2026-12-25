@@ -62,6 +62,14 @@ public class ReplacementCardAdapter {
         IntegrationManager.scheduleRunPostRegistryFinalized(ReplacementCardAdapter::loadInternal);
     }
 
+    public static void unload() {
+        REPLACEMENT_CARDS.clear();
+        ADAPTED_ITEMS.clear();
+        replaceCard = null;
+        methodLogiTech_getReplaceCard_va = null;
+        methodLogiTech_getReplaceCard_sf = null;
+    }
+
     @CallTimeSensitive(CallTimeSensitive.AfterSlimefunLoaded)
     private static void loadInternal() {
         addCard("WATER_BUCKET", "FINALTECH_WATER_CARD");

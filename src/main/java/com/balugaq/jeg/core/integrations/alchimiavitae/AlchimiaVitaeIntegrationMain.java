@@ -67,5 +67,6 @@ public class AlchimiaVitaeIntegrationMain implements Integration {
         for (SlimefunItem slimefunItem : handledSlimefunItems) {
             RecipeCompletableRegistry.unregisterRecipeCompletable(slimefunItem);
         }
+        handledSlimefunItems.clear();
     }
 }

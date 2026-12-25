@@ -403,6 +403,7 @@ public class JEGGuideSettings {
             getOptions().add(po);
         }
         patched.clear();
+        pages.clear();
     }
 
     @SuppressWarnings("unused")

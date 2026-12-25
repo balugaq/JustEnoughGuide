@@ -267,6 +267,10 @@ public class GroupResorter {
         for (Map.Entry<ItemGroup, Integer> entry : oldTiers.entrySet()) {
             entry.getKey().setTier(entry.getValue());
         }
+        oldTiers.clear();
+        selectingPlayers.clear();
+        selectedGroup.clear();
+        jegGroupTier.clear();
     }
 
     public static void sort(final List<ItemGroup> list) {

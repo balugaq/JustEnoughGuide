@@ -63,6 +63,10 @@ public class GuideListener implements Listener {
         this.giveOnFirstJoin = Slimefun.getConfigManager().getPluginConfig().getBoolean("guide.receive-on-first-join");
     }
 
+    public static void unload() {
+        guideModeMap.clear();
+    }
+
     @Internal
     public static void openGuide(Player player, SlimefunGuideMode mode) {
         if (!player.isOp() && !Slimefun.getWorldSettingsService().isWorldEnabled(player.getWorld())) {

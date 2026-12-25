@@ -478,6 +478,15 @@ public class SearchGroupLoader {
         Debug.debug("Cache 2 (Display Recipes): " + SearchGroup.DISPLAY_RECIPES_CACHE.size());
     }
 
+    public static void unload() {
+        KEYWORD_CACHE_MAP.clear();
+        DISPLAY_RECIPES_CACHE_MAP.clear();
+        SPECIAL_CACHE_MAP.clear();
+        DISPLAY_ITEM_NAMES_CACHE_MAP.clear();
+        ENABLED_ITEMS_MAP.clear();
+        AVAILABLE_ITEMS_SET.clear();
+    }
+
     private static void initCommon() {
         for (SlimefunItem slimefunItem : getAvailableItems()) {
             String name = ChatColor.stripColor(slimefunItem.getItemName());

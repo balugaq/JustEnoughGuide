@@ -575,6 +575,9 @@ public class GuideUtil {
 
     public static void shutdown() {
         forceHiddens.clear();
+        cachedAllGroups.clear();
+        cachedAllGroupsList.clear();
+        cachedMainMenu.clear();
     }
 
     public static void openKeybindsGui(Player player) {

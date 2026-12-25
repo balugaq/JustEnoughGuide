@@ -25,7 +25,10 @@ import com.balugaq.jeg.api.groups.SearchGroup;
 import com.balugaq.jeg.api.multiblock.MultiBlockBuilder;
 import com.balugaq.jeg.api.patches.JEGGuideSettings;
 import com.balugaq.jeg.api.recipe_complete.source.RecipeCompleteProvider;
+import com.balugaq.jeg.core.integrations.finaltechs.finalTECHCommon.FinalTechDustRecipeCompletePrecheckListener;
+import com.balugaq.jeg.core.integrations.finaltechs.finalTECHCommon.FinalTechDustRecipeSettingsGuideOption;
 import com.balugaq.jeg.core.integrations.finaltechs.finalTECHCommon.FinalTECHValueDisplayGuideOption;
+import com.balugaq.jeg.core.integrations.momotech.MomotechCreativeItemRecipeCompletePrecheckListener;
 import com.balugaq.jeg.core.lang.Lang;
 import com.balugaq.jeg.core.listeners.SlimefunRegistryFinalizeListener;
 import com.balugaq.jeg.core.managers.BookmarkManager;
@@ -247,6 +250,7 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
             SlimefunRegistryFinalizeListener.getTasks().forEach(Runnable::run);
             SlimefunRegistryFinalizeListener.clearTasks();
             Debug.info("Plugin reloaded.");
+            sender.sendMessage(ChatColor.GREEN + "Plugin reloaded.");
         } catch (Exception e) {
             sender.sendMessage(ChatColor.RED + "Failed to reload plugin.");
             Debug.trace(e);
@@ -407,6 +411,7 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
         // 必须在 unregisterItems 之前还原，否则包装器会连同 JEG 自己的物品一起被丢弃
         JEGProfilerManager.uninstall();
         Lang.unload();
+        LocalHelper.unload();
 
         CustomGroupConfigurations.unload();
         GroupResorter.rollback();
@@ -414,6 +419,12 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
         GroupSetup.shutdown();
         RecipeCompleteProvider.shutdown();
         GuideUtil.shutdown();
+        SearchGroup.unload();
+        ReplacementCardAdapter.unload();
+        MultiBlockBuilder.unload();
+        SpecialMenuProvider.unload();
+        CERCalculator.unload();
+        ValueTable.unload();
 
         /**
          * Unregister all {@link SlimefunItem}
@@ -433,6 +444,9 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
             }
             JEGGuideSettings.unpatchSlimefun();
             FinalTECHValueDisplayGuideOption.setBooted(false);
+            FinalTechDustRecipeSettingsGuideOption.booted = false;
+            FinalTechDustRecipeCompletePrecheckListener.booted = false;
+            MomotechCreativeItemRecipeCompletePrecheckListener.booted = false;
         } catch (Exception ignored) {
         }
 
@@ -474,8 +488,7 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
             configManager.unload();
         }
 
-        ReplacementCardAdapter.getReplacementCards().clear();
-        SearchGroup.LOADED = false;
+        SlimefunRegistryFinalizeListener.clearTasks();
     }
 
     /**

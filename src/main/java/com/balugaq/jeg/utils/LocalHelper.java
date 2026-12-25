@@ -64,6 +64,12 @@ public class LocalHelper {
         }
     }
 
+    public static void unload() {
+        addonLocals.clear();
+        rscItems.clear();
+        rscLocals.clear();
+    }
+
 public static String getOfficialAddonName(ItemGroup itemGroup, String itemId) {
         return getOfficialAddonName(itemGroup.getAddon(), itemId, def);
     }

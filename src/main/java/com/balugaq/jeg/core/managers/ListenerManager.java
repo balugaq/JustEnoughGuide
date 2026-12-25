@@ -35,7 +35,6 @@ import com.balugaq.jeg.core.listeners.SpecialMenuFixListener;
 import com.balugaq.jeg.implementation.JustEnoughGuide;
 import com.balugaq.jeg.implementation.WatchdogHandler;
 import com.balugaq.jeg.utils.MinecraftVersion;
-import io.github.thebusybiscuit.slimefun4.api.events.PlayerRightClickEvent;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
@@ -121,14 +120,21 @@ public class ListenerManager extends AbstractManager {
     public void unload() {
         unregisterListeners();
         if (slimefunGuideListener != null) {
-            PlayerRightClickEvent.getHandlerList().register(slimefunGuideListener);
+            PlayerJoinEvent.getHandlerList().register(slimefunGuideListener);
+            PlayerJoinEvent.getHandlerList().bake();
             slimefunGuideListener = null;
         }
+        RTSListener.quitAllRTS();
+        GuideListener.unload();
+        ReplacementCardAdaptItemListener.unload();
+        SlimefunGuideOptionPatchFixListener.restore();
+        WatchdogHandler.restore();
     }
 
     private void unregisterListeners() {
         for (Listener listener : listeners) {
             HandlerList.unregisterAll(listener);
         }
+        listeners.clear();
     }
 }

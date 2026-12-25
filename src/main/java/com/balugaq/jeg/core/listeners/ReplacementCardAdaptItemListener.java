@@ -65,6 +65,14 @@ public class ReplacementCardAdaptItemListener implements Listener {
         PASS_THROUGH.remove();
     }
 
+    public static void unload() {
+        noticedPlayers.clear();
+        noticedConsole = false;
+        timingsNoticedPlayers.clear();
+        timingsNoticedConsole = false;
+        PASS_THROUGH.remove();
+    }
+
     @EventHandler
     public void onCommand(PlayerCommandPreprocessEvent e) {
         preprocessEvent(e, e.getPlayer(), e.getMessage().substring(1));

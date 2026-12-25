@@ -63,5 +63,6 @@ public class CultivationIntegrationMain implements Integration {
         for (SlimefunItem slimefunItem : handledSlimefunItems) {
             RecipeCompletableRegistry.unregisterRecipeCompletable(slimefunItem);
         }
+        handledSlimefunItems.clear();
     }
 }

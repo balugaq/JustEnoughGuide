@@ -129,5 +129,6 @@ public class SlimeAEPluginIntegrationMain implements Integration {
         for (SlimefunItem slimefunItem : handledSlimefunItems) {
             RecipeCompletableRegistry.unregisterRecipeCompletable(slimefunItem);
         }
+        handledSlimefunItems.clear();
     }
 }

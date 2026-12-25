@@ -252,6 +252,7 @@ public class IntegrationManager extends AbstractManager {
     @Override
     public void unload() {
         shutdownIntegrations();
+        integrations.clear();
     }
 
     @SuppressWarnings("UnusedReturnValue")
