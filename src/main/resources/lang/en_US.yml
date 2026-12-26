@@ -90,7 +90,7 @@ guide:
   jeg-module-disabled: "&cThe JEG module is disabled. You cannot open the JEG usage guide."
   rts-unavailable: "&cReal-time search is unavailable on this version, please contact the server owner for help."
   # {0}: current server version, {1}: highest version supported by the library
-  rts-unavailable-version: "&cReal-time search cannot be used on the current server version {0}; the support library supports up to {1}"
+  rts-unavailable-version: "&cReal-time search cannot be used on the current server version {0}; currently the support library supports up to {1}"
   rts-check-failed: "&cUnable to check real-time search, related features have been disabled"
   rts-incompatible: "&cIncompatible version! Real-time search is unavailable"
   rts-search-title: "Type your search below"

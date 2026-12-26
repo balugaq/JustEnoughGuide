@@ -84,7 +84,7 @@ guide:
   jeg-module-disabled: "&cJEG 模块未启用。你不能打开 JEG 使用指南。"
   rts-unavailable: "&c实时搜索在此版本不可用，请联系服主以寻求帮助。"
   # {0}: 当前服务器版本, {1}: 支持库最高版本
-  rts-unavailable-version: "&c实时搜索在当前服务器版本 {0} 无法使用，实时搜索支持库最高支持版本为 {1}"
+  rts-unavailable-version: "&c实时搜索在当前服务器版本 {0} 无法使用，当前实时搜索支持库最高支持版本为 {1}"
   rts-check-failed: "&c无法检查实时搜索，相关功能已禁用"
   rts-incompatible: "&c不兼容的版本! 无法使用实时搜索"
   rts-search-title: "在下方输入搜索内容"
@@ -151,9 +151,9 @@ rc:
 models:
   book-mechanism-1: "&a左键&e点击打开配方书"
   book-mechanism-2: "&a右键&e点击可再次补全"
-  book-mechanism-3: "&e补全后再次&aShift+右键&e点击配方书补全64次"
-  gui-mechanism-1: "&a左键&e点击物品补全1次"
-  gui-mechanism-2: "&a右键&e点击物品补全64次"
+  book-mechanism-3: "&e补全后再次 &aShift + 右键 &e点击配方书补全 64 次"
+  gui-mechanism-1: "&a左键&e点击物品补全 1 次"
+  gui-mechanism-2: "&a右键&e点击物品补全 64 次"
   rts-item:
     name: "&b实时搜索"
   special-menu-item:
@@ -208,10 +208,10 @@ models:
       - ""
       - "&7优先使用玩家背包中的物品进行补全配方"
       - "&7如果连接了网络，会尝试在网络中获取配方材料（仅网络拓展有效）"
-      - "&7如果连接了AE网络，会尝试在AE网络中获取配方材料"
+      - "&7如果连接了 AE 网络，会尝试在 AE 网络中获取配方材料"
       - "&7连接解释: "
-      - "&7被进行配方补全的机器界面所对应的机器的东西南北上下任一方向紧贴的方块连接了网络/AE网络"
-      - "&7即视为被进行配方补全的机器界面所对应的机器连接了网络/AE网络（不占用网络/AE网络节点）"
+      - "&7被进行配方补全的机器界面所对应的机器的东西南北上下任一方向紧贴的方块连接了网络/AE 网络"
+      - "&7即视为被进行配方补全的机器界面所对应的机器连接了网络/AE 网络（不占用网络/AE 网络节点）"
       - ""
       - "&9===配方书点击机制==="
       - "{models.book-mechanism-1}"
@@ -439,40 +439,40 @@ search-mode:
   mode-naive: "&e朴素搜索"
 
 hud:
-  input-reach: "&a请输入粘液HUD显示距离"
+  input-reach: "&a请输入粘液 HUD 显示距离"
   # {0}: 最大值
   input-range-invalid: "请输入 1 ~ {0} 之间的正整数"
   reach:
-    name: "&a粘液HUD显示距离"
+    name: "&a粘液 HUD 显示距离"
     lore:
       - ""
       # {0}: 当前值, {1}: 上限
-      - "&7当前距离: {0} (限制范围: 1~{1})"
+      - "&7当前距离: {0} (限制范围: 1 ~ {1})"
       - "&7⇨ &e点击设置距离"
   machine-info-location:
     # {0}: 位置显示（带色码）
-    name: "&bHUD显示机器信息位置: {0}"
+    name: "&bHUD 显示机器信息位置: {0}"
     lore:
       - ""
       - "&7你现在可以自主选择是否"
-      - "&7在使用SlimeHUD显示机器信息时"
-      - "&7将机器信息显示在Boss栏或动作栏"
+      - "&7在使用 SlimeHUD 显示机器信息时"
+      - "&7将机器信息显示在 Boss 栏或动作栏"
       - ""
       # {0}: 目标位置（纯文本）
       - "&7⇨ &e点击切换为使用 {0} 显示机器信息"
-    loc-bossbar: "&aBoss栏"
+    loc-bossbar: "&aBoss 栏"
     loc-actionbar: "&b动作栏"
     loc-default: "&e默认设置"
     target-bossbar: "动作栏"
     target-actionbar: "默认设置"
-    target-default: "Boss栏"
+    target-default: "Boss 栏"
   vanilla-block:
-    name: "&b原版方块HUD显示: {0}"
+    name: "&b原版方块 HUD 显示: {0}"
     lore:
       - "&7你现在可以选择是否"
-      - "&7在使用SlimeHUD显示方块信息时"
+      - "&7在使用 SlimeHUD 显示方块信息时"
       - "&7允许显示原版方块的信息"
-    click: "&7⇨ &e点击 {1} 原版方块HUD显示"
+    click: "&7⇨ &e点击 {1} 原版方块 HUD 显示"
   # SlimeHUD 方块状态描述词
   states:
     closed: "关上的"
@@ -627,7 +627,7 @@ momotech:
   creative-open: "&a单击打开{0}"
   creative-title: "&a原始物质配方补全配置"
   none-open: "&a单击打开{0}"
-  none-title: "&aNONE配方补全配置"
+  none-title: "&aNONE 配方补全配置"
   quantity-open: "&a单击打开量化插件配方补全配置界面"
   quantity-title: "&a量化插件配方补全配置"
 
@@ -719,7 +719,7 @@ option:
       - ""
       - "&7你现在可以选择是否"
       - "&7在查阅一个物品的时候"
-      - "&7Shift+右键点击搜索这个物品的名字."
+      - "&7Shift + 右键点击搜索这个物品的名字."
       - ""
       - "&7⇨ &e点击 {0} 新手指引"
   cer-patch:
@@ -855,7 +855,7 @@ option:
       - "&7从周围的粘液容器中获取原材料"
       - "&e仅支持粘液容器"
       # {0}: 当前值, {1}: 上限
-      - "&7当前半径范围: {0} (限制范围: 0~{1})"
+      - "&7当前半径范围: {0} (限制范围: 0 ~ {1})"
       - "&7⇨ &e点击设置配方补全自动抓取范围"
     # 以下为原有的输入交互文案
     input-reach: "&a请输入配方补全自动抓取范围"
@@ -869,7 +869,7 @@ option:
       - "&7这个材料的材料，以此类推，此过程视为一层深度"
       - ""
       # {0}: 当前值, {1}: 上限
-      - "&7当前深度: {0} (限制范围: 1~{1})"
+      - "&7当前深度: {0} (限制范围: 1 ~ {1})"
       - "&7⇨ &e点击设置深度"
     input-depth: "&a请输入配方补全深度"
     # {0}: 上限
@@ -923,9 +923,13 @@ profiler:
 
 
 # ============================================================================
-# 附属英文名 -> 中文名对照表（LocalHelper.addonLocals 数据源）
+# 附属中文显示名映射表：这里配置的"附属英文 ID: 中文名"会显示在指南的附属名等处。
+# 想给某个附属加/改中文显示名就加一行或改一行；支持 & 色码。
+# 翻译参考:
+# https://slimefun-wiki.guizhanss.cn/Addons/
+# https://github.com/orgs/SlimefunGuguProject/repositories
+# https://github.com/haiman233
 # 键为附属的内部英文名（大小写敏感），值为指南中显示的中文名。
-# 支持 & 颜色码；config.yml 的 local-translate 配置会在此表之上叠加覆盖。
 # ============================================================================
 addon-names:
   Slimefun: "粘液科技"
