@@ -1,3 +1,5 @@
+package com.balugaq.jeg.libraries.fliptables;
+
 /*
  * Copyright 2014 Jake Wharton
  *
@@ -13,8 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.balugaq.jeg.libraries.fliptables;
-
 /**
  * <a href="https://github.com/JakeWharton/flip-tables">flip-tables</a> 的本地魔改版
  * （源文件级 vendor，Apache 2.0，与本项目 GPLv3 兼容）。

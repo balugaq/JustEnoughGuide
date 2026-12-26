@@ -1,3 +1,7 @@
+package com.balugaq.jeg.utils;
+
+import lombok.Getter;
+
 /*
  * RykenSlimefunCustomizer
  * Copyright (C) 2026 lijinhong11(mmmjjjkx) and balugaq
@@ -15,10 +19,6 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package com.balugaq.jeg.utils;
-
-import lombok.Getter;
-
 @Getter
 public enum CMICustomColors {
     Black("000000"),
