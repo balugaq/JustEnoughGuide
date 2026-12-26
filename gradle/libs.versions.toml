@@ -19,7 +19,7 @@ uniItemAll = "2.7.2"
 
 # 第三方插件/库版本
 placeholderapi = "2.12.3"
-guizhanLibPlugin = "2.5.0"
+guizhanLibPlugin = "3.1.0"
 cmiLib = "1.5.9.6"
 
 # JitPack短commit哈希（直接写入版本位）
