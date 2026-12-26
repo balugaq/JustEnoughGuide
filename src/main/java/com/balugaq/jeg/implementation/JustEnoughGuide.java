@@ -565,7 +565,7 @@ public class JustEnoughGuide extends JavaPlugin implements SlimefunAddon {
      */
     private void tryUpdate() {
         try {
-            if (configManager.isAutoUpdate() && getDescription().getVersion().startsWith("Build")) {
+            if (configManager.isAutoUpdate()) {
                 GuizhanUpdater.start(this, getFile(), author, repo, branch);
             }
         } catch (NoClassDefFoundError | NullPointerException | UnsupportedClassVersionError e) {
