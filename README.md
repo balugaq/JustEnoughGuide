@@ -6,7 +6,7 @@
 
 </div>
 
-# JustEnoughGuide - 更好的粘液书（Better Slimefun Guide）
+# JustEnoughGuide - 更好的粘液书
 
 <img src="https://builds.guizhanss.com/api/badge/balugaq/JustEnoughGuide/master/latest"> 
 
