@@ -137,9 +137,15 @@ gradle-app.setting
 
 gradle.properties
 
-.workbuddy
+.workbuddy/
 tools/
 .trellis/
 .codegraph/
 .codebuddy/
 .gitattributes
+
+# Added by mc-plugin-github-automation
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!lib/*.jar
+server/
