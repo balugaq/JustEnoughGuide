@@ -115,10 +115,16 @@ public interface ItemSource {
             var theMachine = session.getMenu().getPreset().getSlimefunItem();
             var injector = RecipeCompletableRegistry.getRecipeCompletableInjector(theMachine);
             if (injector != null) {
-                // 处理 Injector
-                if (!injector.inject(session, sf, times)) {
-                    // inject 返回 true 时才继续执行原本的逻辑
-                    return false;
+                try {
+                    // 处理 Injector
+                    if (!injector.inject(session, sf, times)) {
+                        // inject 返回 true 时才继续执行原本的逻辑
+                        return true; // todo: invalid the return value and let session become a context, which injector can edit some values.
+                    }
+                } catch (Exception e) {
+                    Lang.sendMessage(player, "recipe-completion.injector-failed");
+                    Debug.warn("Could not inject recipe completion: " + e.getMessage() + " with " + injector.getClass());
+                    Debug.trace(e);
                 }
             }
         }

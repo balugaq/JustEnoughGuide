@@ -128,6 +128,7 @@ recipe-complete:
   amount-with-stacks: "{0} ({1} stacks + {2})"
   open-recipe-hover: "Click to open the item recipe"
   rate-limited: "&c[Recipe Completion] You are doing that too often, please try again later"
+  injector-failed: "&c[Recipe Completion] Injector failed to run. Check errors in the console."
 
 # Feedback for the replacement card commands like /sf banitem/unbanitem
 rc:

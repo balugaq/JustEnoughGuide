@@ -17,20 +17,29 @@
 
 package com.balugaq.jeg.core.integrations.slimeaeplugin;
 
+import com.balugaq.jeg.api.recipe_complete.RecipeCompleteSession;
 import com.balugaq.jeg.api.recipe_complete.RecipeCompletableRegistry;
+import com.balugaq.jeg.api.recipe_complete.inject.RecipeCompletableInjector;
 import com.balugaq.jeg.api.recipe_complete.source.RecipeCompleteProvider;
 import com.balugaq.jeg.core.integrations.Integration;
+import com.balugaq.jeg.utils.RecipeCompletionUtils;
 import com.balugaq.jeg.utils.ReflectionUtil;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import me.ddggdd135.slimeae.SlimeAEPlugin;
 import me.ddggdd135.slimeae.api.interfaces.IStorage;
+import me.ddggdd135.slimeae.api.interfaces.ISettingSlotHolder;
 import me.ddggdd135.slimeae.core.NetworkInfo;
+import me.ddggdd135.slimeae.core.items.MenuItems;
+import me.ddggdd135.slimeae.utils.ItemUtils;
+import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
@@ -54,7 +63,21 @@ public class SlimeAEPluginIntegrationMain implements Integration {
         9, 10, 11, 12, 13, 14, 15, 16, 17,
         18, 19, 20, 21, 22, 23, 24, 25, 26
     };
+    public static final int[] EXPORT_BUS_SETTING_SLOTS = new int[]{3, 4, 5, 12, 13, 14, 21, 22, 23};
+    public static final String[] EXPORT_BUS_IDS = new String[]{
+        "ME_EXPORT_BUS",
+        "ME_VANILLA_EXPORT_BUS",
+        "ME_ADVANCED_EXPORT_BUS",
+        "ME_ADVANCED_VANILLA_EXPORT_BUS",
+        "ME_CHAINED_EXPORT_BUS",
+        "ME_IE_BUS",
+        "ME_VANILLA_IE_BUS",
+        "ME_ADVANCED_IE_BUS",
+        "ME_ADVANCED_VANILLA_IE_BUS",
+        "ME_CHAINED_IE_BUS"
+    };
     public static final List<SlimefunItem> handledSlimefunItems = new ArrayList<>();
+    private static final List<RecipeCompletableInjector> handledInjectors = new ArrayList<>();
     public static final BlockFace[] VALID_FACES = new BlockFace[]{
         BlockFace.UP, BlockFace.DOWN, BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST
     };
@@ -122,13 +145,67 @@ public class SlimeAEPluginIntegrationMain implements Integration {
         rrc("ME_CRAFTING_TERMINAL", CRAFTING_TERMINAL_INPUT_SLOTS, false);
         rrc("ME_PATTERN_TERMINAL", PATTERN_TERMINAL_INPUT_SLOTS, false);
         rrc("PATTERN_WORKBENCH", PATTERN_WORKBENCH_INPUT_SLOTS, true);
+
+        for (String id : EXPORT_BUS_IDS) {
+            SlimefunItem slimefunItem = SlimefunItem.getById(id);
+            if (slimefunItem == null) continue;
+            rrc(slimefunItem, EXPORT_BUS_SETTING_SLOTS, false);
+            RecipeCompletableInjector injector = new ExportBusRecipeCompletableInjector(slimefunItem);
+            RecipeCompletableRegistry.registerRecipeCompletableInjector(injector);
+            handledInjectors.add(injector);
+        }
     }
 
     @Override
     public void onDisable() {
+        for (RecipeCompletableInjector injector : handledInjectors) {
+            RecipeCompletableRegistry.unregisterRecipeCompletableInjector(injector);
+        }
+        handledInjectors.clear();
         for (SlimefunItem slimefunItem : handledSlimefunItems) {
             RecipeCompletableRegistry.unregisterRecipeCompletable(slimefunItem);
         }
         handledSlimefunItems.clear();
+    }
+
+    private static class ExportBusRecipeCompletableInjector implements RecipeCompletableInjector {
+        private final SlimefunItem slimefunItem;
+
+        private ExportBusRecipeCompletableInjector(SlimefunItem slimefunItem) {
+            this.slimefunItem = slimefunItem;
+        }
+
+        @Override
+        public SlimefunItem getSlimefunItem() {
+            return slimefunItem;
+        }
+
+        @Override
+        public boolean inject(RecipeCompleteSession session, @Nullable SlimefunItem toCraft, int scheduleCraftTimes) {
+            // 输出总线的设置槽只是过滤/数量配置，写入配方材料不能扣掉玩家或网络里的物品
+            BlockMenu menu = session.getMenu();
+            if (menu == null) return true;
+
+            var choices = session.getChoices();
+            int times = Math.max(1, scheduleCraftTimes);
+            for (int i = 0; i < EXPORT_BUS_SETTING_SLOTS.length; i++) {
+                int slot = EXPORT_BUS_SETTING_SLOTS[i];
+                RecipeChoice choice = i < choices.size() ? choices.get(i) : null;
+                var stacks = RecipeCompletionUtils.toItemStacks(choice);
+                ItemStack settingItem = stacks.isEmpty() ? null : stacks.getFirst();
+                if (settingItem == null || settingItem.getType().isAir()) {
+                    ItemUtils.setSettingItem(menu.getInventory(), slot, MenuItems.SETTING);
+                    continue;
+                }
+
+                ItemStack configured = settingItem.clone();
+                configured.setAmount((int) Math.min((long) configured.getAmount() * times, configured.getMaxStackSize()));
+                ItemUtils.setSettingItem(menu.getInventory(), slot, configured);
+            }
+
+            // 总线按位置缓存设置槽，写入后失效以便下一次 tick 重新读取
+            ISettingSlotHolder.cache.remove(menu.getLocation());
+            return false;
+        }
     }
 }
